@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node10",
+    "customConditions": null,
+    "isolatedModules": true,
+    "noEmit": false,
+    "rootDir": ".",
+    "ignoreDeprecations": "6.0",
+    "types": ["jest", "node"]
+  },
+  "include": ["__tests__/**/*.ts", "src/**/*.ts", "expo-env.d.ts"]
+}

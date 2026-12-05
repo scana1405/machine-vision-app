@@ -1,0 +1,37 @@
+[
+  {
+    "id": "corba",
+    "nameTr": "Çorba",
+    "eyebrowTr": "ÇORBA",
+    "descriptionTr": "Kaşık ile tüketilen sıcak çorbalar.",
+    "sortOrder": 1
+  },
+  {
+    "id": "ana_yemek",
+    "nameTr": "Ana Yemek",
+    "eyebrowTr": "ANA YEMEK",
+    "descriptionTr": "Et, tavuk ve baklagil esaslı ana yemekler.",
+    "sortOrder": 2
+  },
+  {
+    "id": "yardimci_yemek",
+    "nameTr": "Yardımcı Yemek",
+    "eyebrowTr": "YARDIMCI YEMEK",
+    "descriptionTr": "Ana yemeğe eşlik eden pilav ve garnitürler.",
+    "sortOrder": 3
+  },
+  {
+    "id": "tatli",
+    "nameTr": "Tatlı",
+    "eyebrowTr": "TATLI",
+    "descriptionTr": "Sütlü ve şerbetli tatlılar.",
+    "sortOrder": 4
+  },
+  {
+    "id": "yan_urun",
+    "nameTr": "Yan Ürün",
+    "eyebrowTr": "YAN ÜRÜN",
+    "descriptionTr": "Ekmek, salata, içecek gibi tepsideki yan ürünler.",
+    "sortOrder": 5
+  }
+]

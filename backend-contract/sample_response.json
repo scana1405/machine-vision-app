@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelName": "izu-tray-yolo11-hier",
+  "modelVersion": "1.0.0",
+  "inferenceTimeMs": 142.5,
+  "imageDimensions": {
+    "width": 1280,
+    "height": 960
+  },
+  "regions": [
+    {
+      "regionId": "reg_1",
+      "bbox": {
+        "x": 0.05,
+        "y": 0.06,
+        "width": 0.4,
+        "height": 0.42
+      },
+      "detectionConfidence": 0.93,
+      "categoryPredictions": [
+        {
+          "categoryId": "corba",
+          "confidence": 0.97
+        },
+        {
+          "categoryId": "ana_yemek",
+          "confidence": 0.02
+        }
+      ],
+      "dishPredictions": [
+        {
+          "dishId": "mercimek_corbasi",
+          "confidence": 0.96
+        },
+        {
+          "dishId": "ezogelin_corbasi",
+          "confidence": 0.025
+        },
+        {
+          "dishId": "yayla_corbasi",
+          "confidence": 0.01
+        }
+      ]
+    },
+    {
+      "regionId": "reg_2",
+      "bbox": {
+        "x": 0.52,
+        "y": 0.06,
+        "width": 0.43,
+        "height": 0.42
+      },
+      "detectionConfidence": 0.92,
+      "categoryPredictions": [
+        {
+          "categoryId": "ana_yemek",
+          "confidence": 0.95
+        },
+        {
+          "categoryId": "yardimci_yemek",
+          "confidence": 0.03
+        }
+      ],
+      "dishPredictions": [
+        {
+          "dishId": "etli_nohut",
+          "confidence": 0.94
+        },
+        {
+          "dishId": "kuru_fasulye",
+          "confidence": 0.035
+        },
+        {
+          "dishId": "tavuk_sote",
+          "confidence": 0.015
+        }
+      ]
+    },
+    {
+      "regionId": "reg_3",
+      "bbox": {
+        "x": 0.05,
+        "y": 0.54,
+        "width": 0.43,
+        "height": 0.4
+      },
+      "detectionConfidence": 0.95,
+      "categoryPredictions": [
+        {
+          "categoryId": "yardimci_yemek",
+          "confidence": 0.98
+        },
+        {
+          "categoryId": "ana_yemek",
+          "confidence": 0.01
+        }
+      ],
+      "dishPredictions": [
+        {
+          "dishId": "bulgur_pilavi",
+          "confidence": 0.97
+        },
+        {
+          "dishId": "pirinc_pilavi",
+          "confidence": 0.015
+        },
+        {
+          "dishId": "sehriyeli_pilav",
+          "confidence": 0.01
+        }
+      ]
+    },
+    {
+      "regionId": "reg_4",
+      "bbox": {
+        "x": 0.56,
+        "y": 0.56,
+        "width": 0.34,
+        "height": 0.34
+      },
+      "detectionConfidence": 0.96,
+      "categoryPredictions": [
+        {
+          "categoryId": "tatli",
+          "confidence": 0.99
+        },
+        {
+          "categoryId": "yan_urun",
+          "confidence": 0.005
+        }
+      ],
+      "dishPredictions": [
+        {
+          "dishId": "sutlac",
+          "confidence": 0.98
+        },
+        {
+          "dishId": "kazandibi",
+          "confidence": 0.012
+        },
+        {
+          "dishId": "baklava",
+          "confidence": 0.004
+        }
+      ]
+    },
+    {
+      "regionId": "reg_5",
+      "bbox": {
+        "x": 0.46,
+        "y": 0.49,
+        "width": 0.06,
+        "height": 0.045
+      },
+      "detectionConfidence": 0.22,
+      "categoryPredictions": [
+        {
+          "categoryId": "yan_urun",
+          "confidence": 0.4
+        },
+        {
+          "categoryId": "tatli",
+          "confidence": 0.3
+        }
+      ],
+      "dishPredictions": [
+        {
+          "dishId": "baklava",
+          "confidence": 0.3
+        },
+        {
+          "dishId": "kazandibi",
+          "confidence": 0.25
+        },
+        {
+          "dishId": "sutlac",
+          "confidence": 0.2
+        }
+      ]
+    }
+  ]
+}

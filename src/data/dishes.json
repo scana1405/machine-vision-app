@@ -1,0 +1,1246 @@
+[
+  {
+    "id": "mercimek_corbasi",
+    "nameTr": "Mercimek Çorbası",
+    "categoryId": "corba",
+    "shortDescriptionTr": "Kırmızı mercimek, soğan ve patatesle pişirilen, ezilerek pürüzsüz hale getirilen çorba.",
+    "visuallySimilarDishIds": [
+      "ezogelin_corbasi"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "kirmizi_mercimek",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sogan",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "patates",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "bugday_unu",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "havuc",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis, MEB Çorbalar modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "karabiber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis, MEB Çorbalar modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "kirmizi_toz_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis, MEB Çorbalar modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "domates_salcasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis, MEB Çorbalar modülü; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde tür belirtilmeden \"salça\" yazar.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir. MEB modülünde \"tereyağı ya da sıvı yağ\" seçeneği verilir; Nefis tarifinde yalnızca \"yağ\" yazar.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "et_suyu_bulyon",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, Nefis; MEB Çorbalar modülü kaynağında listelenmemiştir. Yemek.com tarifinde 1 adet et suyu tableti, Nefis tarifinde \"et suyu bulyon\" listelenmiştir.",
+        "foundInSourceIndices": [
+          0,
+          1
+        ]
+      },
+      {
+        "ingredientId": "et_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: MEB Çorbalar modülü; Yemek.com, Nefis kaynağında listelenmemiştir. MEB modülünde \"et suyu ya da su\" yazar; hazır bulyon belirtilmemiştir.",
+        "foundInSourceIndices": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/mercimek-corbasi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Lokanta usulü tarifte 1 yemek kaşığı un, 2 yemek kaşığı tereyağı ve 1 adet et suyu tableti ile hazırlanmış sıcak su listelenmiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/mercimek-corbasi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Et suyu bulyon, 1-2 yemek kaşığı un ve \"yağ\" listelenmiştir; tereyağı ayrıca belirtilmemiştir."
+      },
+      {
+        "sourceName": "T.C. Millî Eğitim Bakanlığı — MEGEP \"Çorbalar\" modülü (811ORK132, 2011)",
+        "url": "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/%C3%87orbalar.pdf",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Kırmızı Mercimek Çorbası: 1 tepeleme kaşık un, 50 g tereyağı ya da sıvı yağ ve 2,5 l et suyu ya da su listelenmiştir; hazır bulyon veya et suyu tableti belirtilmemiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Un (gluten) üç tarifte de listelenmiştir. Tereyağı (süt) Yemek.com ve MEB modülünde yer alır (MEB'de \"ya da sıvı yağ\" seçeneğiyle); Nefis tarifinde yalnızca \"yağ\" yazar. Et suyu bulyonu/tableti (kereviz içerebilir) Yemek.com ve Nefis tariflerinde listelenmiştir; MEB modülünde \"et suyu ya da su\" yazar. Hazırlanan çorbada hangisinin kullanıldığını yemekhane personeline sorun."
+  },
+  {
+    "id": "ezogelin_corbasi",
+    "nameTr": "Ezogelin Çorbası",
+    "categoryId": "corba",
+    "shortDescriptionTr": "Kırmızı mercimek esaslı; tarife göre pirinç, bulgur veya un eklenen, nane ve pul biberle tatlandırılan çorba.",
+    "visuallySimilarDishIds": [
+      "mercimek_corbasi"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "kirmizi_mercimek",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "domates_salcasi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "nane",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, Nefis; MEB Çorbalar modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          1
+        ]
+      },
+      {
+        "ingredientId": "sogan",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis, MEB Çorbalar modülü; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "limon_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "pul_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "kirmizi_toz_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com, MEB Çorbalar modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "pirinc",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "bulgur",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Çorbalar modülü; Nefis kaynağında listelenmemiştir. Yemek.com tarifinde 2 yemek kaşığı bulgur, MEB modülünde 1 kahve fincanı ince bulgur geçer; Nefis tarifinde bulgur listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "bugday_unu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis, MEB Çorbalar modülü; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde 1 yemek kaşığı, MEB modülünde 2 çorba kaşığı un geçer; Yemek.com tarifinde un listelenmemiştir.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis, MEB Çorbalar modülü kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde 1 yemek kaşığı tereyağı geçer; Nefis ve MEB tariflerinde sıvı yağ yazar.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "yumurta",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: MEB Çorbalar modülü; Yemek.com, Nefis kaynağında listelenmemiştir. Yalnızca MEB modülünde 1 adet yumurta sarısı (limon suyu ile çırpılıp terbiye olarak) geçer.",
+        "foundInSourceIndices": [
+          2
+        ]
+      },
+      {
+        "ingredientId": "et_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynakta listelenmiştir: MEB Çorbalar modülü (6–8 su bardağı et suyu); Yemek.com ve Nefis kaynaklarında listelenmemiştir. MEB modülünün et suyu tarifinde kereviz yer alır.",
+        "foundInSourceIndices": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/ezogelin-corbasi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Pirinç, bulgur, tereyağı ve yarım limon suyu listelenmiştir; un listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/ezogelin-corbasi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Kırmızı mercimek, 1 yemek kaşığı un, salça, sıvı yağ, nane ve kırmızı biber listelenmiştir; pirinç, bulgur ve tereyağı listelenmemiştir."
+      },
+      {
+        "sourceName": "T.C. Millî Eğitim Bakanlığı — MEGEP \"Çorbalar\" modülü (811ORK132, 2011)",
+        "url": "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/%C3%87orbalar.pdf",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Ezogelin Çorbası: pirinç, ince bulgur, 2 çorba kaşığı un, sıvı yağ, limon ve 1 adet yumurta sarısı ile et suyu listelenmiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Gluten her üç kaynakta da listelenmiştir; yalnızca kaynağı değişir (Yemek.com’da bulgur, Nefis’te un, MEB modülünde bulgur ve un). Süt (tereyağı) yalnızca Yemek.com tarifinde, yumurta (sarısı) ve kereviz içerebilen et suyu yalnızca MEB modülünde listelenmiştir. Hazırlanan çorbada tereyağı, yumurta veya et suyu kullanılıp kullanılmadığını yemekhane personeline sorun."
+  },
+  {
+    "id": "yayla_corbasi",
+    "nameTr": "Yayla Çorbası",
+    "categoryId": "corba",
+    "shortDescriptionTr": "Yoğurt, pirinç ve un terbiyesiyle hazırlanan, nane ile servis edilen çorba.",
+    "visuallySimilarDishIds": [],
+    "ingredients": [
+      {
+        "ingredientId": "pirinc",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "yogurt",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "bugday_unu",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "yumurta",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "nane",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sut",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde terbiyeye 1 su bardağı süt eklenir; Yemek.com tarifinde süt listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "margarin",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde \"tereyağı (veya margarin)\" yazar; Yemek.com tarifinde margarin listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "et_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde \"su (veya et suyu)\" yazar; hazır bulyon belirtilmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "limon_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "pul_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "zeytinyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/yayla-corbasi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Yoğurt, tereyağı, un, yumurta sarısı, pirinç, zeytinyağı, nane ve limon suyu listelenmiştir; süt listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/yayla-corbasi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Yoğurda ek olarak 1 su bardağı süt, 1 yumurta ve 1 kahve fincanı un listelenmiştir; \"tereyağı (veya margarin)\" ve \"su (veya et suyu)\" ifadeleri yer alır."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Yoğurt, un, yumurta ve tereyağı her iki kaynakta ortaktır (gluten, süt ve yumurta bu nedenle standarttır). Yalnızca Nefis tarifinde ek süt, tereyağı yerine margarin seçeneği (soya ve süt bileşenleri markaya göre değişir) ve \"veya et suyu\" ifadesi yer alır. Kullanılan margarini ve et suyunu yemekhane personeline sorun."
+  },
+  {
+    "id": "etli_nohut",
+    "nameTr": "Etli Nohut",
+    "categoryId": "ana_yemek",
+    "shortDescriptionTr": "Et ve soğanla pişirilen, salçalı sulu nohut yemeği.",
+    "visuallySimilarDishIds": [
+      "kuru_fasulye"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "nohut",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sogan",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "domates_salcasi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "dana_eti",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yemek.com tarifinde 250 gram dana eti listelenmiştir; Nefis tarifinde kuzu eti kullanılır.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "kuzu_eti",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde 200 gr kuzu kuşbaşı listelenmiştir; Yemek.com tarifinde dana eti kullanılır.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "bugday_unu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde soğanla kavrulan 1 silme yemek kaşığı un geçer; Yemek.com tarifinde un listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "karabiber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "kirmizi_toz_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/etli-nohut/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Dana eti, nohut, soğan, salça ve ayçiçek yağı listelenmiştir; un listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/etli-nohut/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Kuzu kuşbaşı, nohut, soğan, 1 silme yemek kaşığı un, salça, kırmızı toz biber ve sıvıyağ listelenmiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "İncelenen iki tariften yalnızca Nefis tarifinde sos kıvamı için un (gluten) listelenmiştir; Yemek.com tarifinde un yer almaz. Et türü de kaynağa göre değişir (dana veya kuzu). Hazırlanan yemekte un kullanılıp kullanılmadığını yemekhane personeline sorun."
+  },
+  {
+    "id": "kuru_fasulye",
+    "nameTr": "Kuru Fasulye",
+    "categoryId": "ana_yemek",
+    "shortDescriptionTr": "Soğan ve salça ile pişirilen, tereyağı veya sıvı yağlı sulu kuru fasulye yemeği.",
+    "visuallySimilarDishIds": [
+      "etli_nohut"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "kuru_fasulye",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sogan",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "domates_salcasi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "toz_seker",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "kirmizi_toz_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "sarimsak",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "karabiber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/kuru-fasulye-1/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Tereyağı ve ek olarak sıvı yağ, soğan, salça, toz şeker ve tatlı toz kırmızı biber listelenmiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/kuru-fasulye/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Soğan tereyağı ile kavrulur; sarımsak ve karabiber listelenmiştir."
+      }
+    ]
+  },
+  {
+    "id": "tavuk_sote",
+    "nameTr": "Tavuk Sote",
+    "categoryId": "ana_yemek",
+    "shortDescriptionTr": "Kuşbaşı tavuk göğsünün soğan, biber ve domates ile sotelenmesiyle yapılan yemek.",
+    "visuallySimilarDishIds": [],
+    "ingredients": [
+      {
+        "ingredientId": "tavuk_gogsu",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sogan",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "yesil_biber",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "domates",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "karabiber",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis (Kaşarlı Tavuk Sote); Yemek.com, Nefis kaynağında listelenmemiştir. Yalnızca Nefis \"Kaşarlı Tavuk Sote\" tarifinde 1 tatlı kaşığı tereyağı geçer.",
+        "foundInSourceIndices": [
+          2
+        ]
+      },
+      {
+        "ingredientId": "kasar_peyniri",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis (Kaşarlı Tavuk Sote); Yemek.com, Nefis kaynağında listelenmemiştir. Yalnızca Nefis \"Kaşarlı Tavuk Sote\" tarifinde yarım su bardağı rendelenmiş kaşar peyniri eklenir.",
+        "foundInSourceIndices": [
+          2
+        ]
+      },
+      {
+        "ingredientId": "sarimsak",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis, Nefis (Kaşarlı Tavuk Sote); Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "kekik",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis, Nefis (Kaşarlı Tavuk Sote); Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "nane",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, Nefis; Nefis (Kaşarlı Tavuk Sote) kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          1
+        ]
+      },
+      {
+        "ingredientId": "pul_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis, Nefis (Kaşarlı Tavuk Sote) kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "biber_salcasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis, Nefis (Kaşarlı Tavuk Sote); Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "domates_salcasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com, Nefis (Kaşarlı Tavuk Sote) kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/tavuk-sote/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Sıvı yağ ile hazırlanır; bu tarifte süt ürünü listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/tavuk-sote/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Sıvı yağ ile hazırlanır; bu tarifte süt ürünü listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/kasarli-tavuk-sote/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Kaşarlı Tavuk Sote: 1 tatlı kaşığı tereyağı ve yarım su bardağı rendelenmiş kaşar peyniri listelenmiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "İncelenen iki temel tavuk sote tarifinde süt ürünü listelenmemiştir; kaşarlı tarifte tereyağı ve kaşar peyniri (süt) yer alır. Yemekte süt ürünü kullanılıp kullanılmadığını yemekhane personeline sorun."
+  },
+  {
+    "id": "pirinc_pilavi",
+    "nameTr": "Pirinç Pilavı",
+    "categoryId": "yardimci_yemek",
+    "shortDescriptionTr": "Tereyağında kavrulan pirincin suyunu çekene kadar pişirilmesiyle yapılan sade pilav.",
+    "visuallySimilarDishIds": [
+      "sehriyeli_pilav"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "pirinc",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, Nefis (Tereyağlı Pirinç Pilavı), MEB Tahıl Yemekleri modülü; Nefis (Pirinç Pilavı) kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "ingredientId": "karabiber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis (Tereyağlı Pirinç Pilavı), Nefis (Pirinç Pilavı), MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis (Tereyağlı Pirinç Pilavı), Nefis (Pirinç Pilavı); Yemek.com, MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1,
+          2
+        ]
+      },
+      {
+        "ingredientId": "tavuk_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, Nefis (Pirinç Pilavı); Nefis (Tereyağlı Pirinç Pilavı), MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir. Yemek.com tarifinde \"tavuk suyu da kullanabilirsiniz\", Nefis (Pirinç Pilavı) tarifinde 6 su bardağı tavuk suyu yazar; hazır bulyon belirtilmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      },
+      {
+        "ingredientId": "arpa_sehriye",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis (Pirinç Pilavı); Yemek.com, Nefis (Tereyağlı Pirinç Pilavı), MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir. Yalnızca Nefis \"Pirinç Pilavı\" tarifinde 1 çay bardağı şehriye listelenmiştir; diğer üç tarifte şehriye listelenmemiştir.",
+        "foundInSourceIndices": [
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/pirinc-pilavi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Pirinç, tereyağı, tuz ve karabiber listelenmiştir; bu tarifte şehriye listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/tereyagli-pirinc-pilavi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Pirinç, sıvı yağ ve tereyağı listelenmiştir; bu tarifte şehriye listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/pirinc-pilavi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "3 su bardağı pirinç, sıvı yağ, tereyağı ve 1 çay bardağı şehriye ile tavuk suyu listelenmiştir."
+      },
+      {
+        "sourceName": "T.C. Millî Eğitim Bakanlığı — MEGEP \"Tahıl Yemekleri\" modülü (811ORK137, 2011)",
+        "url": "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Tah%C4%B1l%20Yemekleri.pdf",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Sade Pilav: pilavlık pirinç, su veya et suyu, tereyağı ve tuz listelenmiştir; şehriye listelenmemiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "İncelenen dört tariften yalnızca birinde (Nefis \"Pirinç Pilavı\") 1 çay bardağı şehriye (gluten) listelenmiştir; diğer üçünde şehriye yoktur. Şehriyeli Pilav ile görsel olarak karışabilir. Pilava şehriye eklenip eklenmediğini yemekhane personeline sorun."
+  },
+  {
+    "id": "sehriyeli_pilav",
+    "nameTr": "Şehriyeli Pilav",
+    "categoryId": "yardimci_yemek",
+    "shortDescriptionTr": "Tereyağında kavrulan arpa şehriye ve pirinçle yapılan pilav.",
+    "visuallySimilarDishIds": [
+      "pirinc_pilavi"
+    ],
+    "ingredients": [
+      {
+        "ingredientId": "pirinc",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "arpa_sehriye",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "zeytinyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis, MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com, MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "et_suyu_bulyon",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com, MEB Tahıl Yemekleri modülü kaynağında listelenmemiştir. Yalnızca Nefis tarifinde 1 adet et suyu tableti listelenmiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "tavuk_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com, MEB Tahıl Yemekleri modülü; Nefis kaynağında listelenmemiştir. Yemek.com ve MEB tariflerinde su yerine tavuk suyu kullanılabileceği belirtilir; hazır bulyon belirtilmemiştir.",
+        "foundInSourceIndices": [
+          0,
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/sehriyeli-pilav/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Arpa şehriye, tereyağı ve zeytinyağı listelenmiştir; su yerine tavuk suyu kullanılabileceği belirtilir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/sehriyeli-pilav/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Şehriye (arpacık), tereyağı, sıvı yağ ve 1 adet et suyu tableti listelenmiştir."
+      },
+      {
+        "sourceName": "T.C. Millî Eğitim Bakanlığı — MEGEP \"Tahıl Yemekleri\" modülü (811ORK137, 2011)",
+        "url": "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Tah%C4%B1l%20Yemekleri.pdf",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Uygulama faaliyeti: pilavlık (baldo) pirinç, arpa şehriye, tereyağı, kaynamış su ve tuz listelenmiştir; su yerine et suyu ya da tavuk suyu da tercih edilebileceği belirtilir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Pirinç, arpa şehriye (gluten) ve tereyağı (süt) üç kaynakta da ortaktır. Yalnızca Nefis tarifinde et suyu tableti (kereviz içerebilir) listelenmiştir; tavuk suyunun hazır mı ev yapımı mı olduğu belirtilmemiştir. Kullanılan et suyunu yemekhane personeline sorun."
+  },
+  {
+    "id": "bulgur_pilavi",
+    "nameTr": "Bulgur Pilavı",
+    "categoryId": "yardimci_yemek",
+    "shortDescriptionTr": "Pilavlık bulgurun yağda kavrulup suyunu çekene kadar pişirilmesiyle yapılan pilav.",
+    "visuallySimilarDishIds": [],
+    "ingredients": [
+      {
+        "ingredientId": "bulgur",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tavuk_bulyon",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Yalnızca Nefis tarifinde 2 adet tavuk bulyon listelenmiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "zeytinyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "sogan",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "sarimsak",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "yesil_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "domates_salcasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "biber_salcasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "karabiber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "pul_biber",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "kekik",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "domates",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/bulgur-pilavi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Bulgur, tereyağı ve zeytinyağı ile soğan, biber, salça ve domates listelenmiştir; bulyon listelenmemiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/bulgur-pilavi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Bulgur, sıvı yağ ve tereyağı ile 2 adet tavuk bulyon listelenmiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Bulgur (gluten) ve tereyağı (süt) iki kaynakta ortaktır. Tavuk bulyonu (kereviz içerebilir) yalnızca Nefis tarifinde listelenmiştir; Yemek.com tarifinde bulyon listelenmemiştir. Kullanılan bulyonu yemekhane personeline sorun."
+  },
+  {
+    "id": "sutlac",
+    "nameTr": "Sütlaç",
+    "categoryId": "tatli",
+    "shortDescriptionTr": "Süt, pirinç ve şekerle pişirilen, fırınlanarak servis edilen sütlü tatlı.",
+    "visuallySimilarDishIds": [],
+    "ingredients": [
+      {
+        "ingredientId": "sut",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "pirinc",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "toz_seker",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "bugday_nisastasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde \"buğday nişastası\" olarak belirtilmiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "nisasta_belirtilmemis",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde 2 çorba kaşığı \"nişasta\" yazar; türü belirtilmemiştir (temkinli olarak gluten eşlemesi uygulanır).",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "pirinc_unu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "vanilya",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde \"1 paket vanilya veya 2 tane damla sakızı\" yazar.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "tarcin",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/sutlac/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Süt, pirinç ve şeker ile 2 yemek kaşığı buğday nişastası listelenmiştir; servis için tarçın önerilir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/sutlac/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Süt, pirinç ve şeker ile türü belirtilmemiş \"nişasta\" ve pirinç unu listelenmiştir; vanilya veya damla sakızı seçeneği yer alır."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Süt ve pirinç iki kaynakta da ortaktır. Kıvam malzemesi farklıdır: Yemek.com tarifinde buğday nişastası, Nefis tarifinde türü belirtilmemiş \"nişasta\" ve pirinç unu listelenmiştir. Türü belirtilmemiş nişasta temkinli olarak gluten kabul edilmiştir (mısır nişastası da olabilir). Kullanılan nişastayı yemekhane personeline sorun."
+  },
+  {
+    "id": "kazandibi",
+    "nameTr": "Kazandibi",
+    "categoryId": "tatli",
+    "shortDescriptionTr": "Süt ve unla pişirilen muhallebinin tepsinin dibinde karamelize edilmesiyle yapılan tatlı.",
+    "visuallySimilarDishIds": [],
+    "ingredients": [
+      {
+        "ingredientId": "sut",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "pirinc_unu",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "toz_seker",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "pudra_sekeri",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "bugday_unu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Yalnızca Nefis tarifinde yarım yemek kaşığı un geçer; Yemek.com tarifinde buğday nişastası kullanılır.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "bugday_nisastasi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde 1 çay bardağı buğday nişastası geçer; Nefis tarifinde un kullanılır.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde 1 yemek kaşığı tereyağı geçer.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "vanilya",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "tarcin",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/kazandibi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Süt, pirinç unu, buğday nişastası, tereyağı, vanilya, toz şeker ve pudra şekeri listelenmiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/kazandibi/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Süt, pirinç unu ve yarım yemek kaşığı un ile toz şeker, pudra şekeri ve isteğe göre tarçın listelenmiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "Her iki tarifte de gluten kaynağı listelenmiştir; yalnızca malzeme farklıdır (Yemek.com tarifinde buğday nişastası, Nefis tarifinde un). Tereyağı yalnızca Yemek.com tarifinde listelenmiştir; süt zaten ana malzemedir."
+  },
+  {
+    "id": "baklava",
+    "nameTr": "Baklava",
+    "categoryId": "tatli",
+    "shortDescriptionTr": "İnce açılmış hamur katlarının tereyağı ve fıstık veya cevizle doldurulup şerbetlenmesiyle yapılan tatlı.",
+    "visuallySimilarDishIds": [],
+    "ingredients": [
+      {
+        "ingredientId": "bugday_unu",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tereyagi",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sivi_yag",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "toz_seker",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "sirke",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "tuz",
+        "isOptionalOrSourceVariant": false
+      },
+      {
+        "ingredientId": "antep_fistigi",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yemek.com tarifinde iç malzeme olarak Antep fıstığı kullanılır; Nefis tarifinde ceviz ve fındık yazar.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "ceviz",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde iç malzeme \"ceviz ve fındık\" yazar; Yemek.com tarifinde Antep fıstığı kullanılır.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "findik",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Nefis tarifinde iç malzeme \"ceviz ve fındık\" yazar; Yemek.com tarifinde Antep fıstığı kullanılır.",
+        "foundInSourceIndices": [
+          1
+        ]
+      },
+      {
+        "ingredientId": "yumurta",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde hamura 1 adet yumurta eklenir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "sut",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde hamura yarım çay bardağı süt eklenir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "yogurt",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yalnızca Yemek.com tarifinde hamura 2 yemek kaşığı yoğurt eklenir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "nisasta_belirtilmemis",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir. Yemek.com tarifinde 2 su bardağı \"nişasta\" yazar; türü belirtilmemiştir (temkinli olarak gluten eşlemesi uygulanır).",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "limon_suyu",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Yemek.com; Nefis kaynağında listelenmemiştir.",
+        "foundInSourceIndices": [
+          0
+        ]
+      },
+      {
+        "ingredientId": "margarin",
+        "isOptionalOrSourceVariant": true,
+        "variantNoteTr": "Şu kaynaklarda listelenmiştir: Nefis; Yemek.com kaynağında listelenmemiştir. Yalnızca Nefis tarifinde 100 g margarin listelenmiştir.",
+        "foundInSourceIndices": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceName": "Yemek.com",
+        "url": "https://yemek.com/tarif/baklava/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Hamurda un, türü belirtilmemiş nişasta, yumurta, süt, yoğurt, sıvı yağ ve sirke; iç malzemede Antep fıstığı; ayrıca tereyağı ve limon suyu listelenmiştir."
+      },
+      {
+        "sourceName": "Nefis Yemek Tarifleri",
+        "url": "https://www.nefisyemektarifleri.com/baklava/",
+        "accessedAt": "2026-12-05",
+        "notableDifferencesTr": "Hamurda un, sıvı yağ, ılık su, tuz ve sirke; iç malzeme olarak ceviz ve fındık; ayrıca margarin ve tereyağı listelenmiştir."
+      }
+    ],
+    "sourceDiscrepancySummaryTr": "İç malzeme kaynağa göre değişir (Antep fıstığı veya ceviz/fındık); hepsi sert kabuklu meyve grubunda olduğundan bu alerjen iki kaynakta da yer alır. Yumurta, süt, yoğurt ve türü belirtilmemiş nişasta yalnızca Yemek.com tarifinde, margarin (soya ve süt bileşenleri markaya göre değişir) yalnızca Nefis tarifinde listelenmiştir. Kullanılan malzemeleri yemekhane personeline sorun."
+  }
+]

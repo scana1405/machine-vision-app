@@ -1,0 +1,262 @@
+[
+  {
+    "id": "bugday_unu",
+    "nameTr": "Buğday unu",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "bugday_nisastasi",
+    "nameTr": "Buğday nişastası",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "bulgur",
+    "nameTr": "Bulgur",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "arpa_sehriye",
+    "nameTr": "Arpa şehriye",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "irmik",
+    "nameTr": "İrmik",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "yufka",
+    "nameTr": "Yufka",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "tereyagi",
+    "nameTr": "Tereyağı",
+    "categoryTr": "Süt Ürünü"
+  },
+  {
+    "id": "sut",
+    "nameTr": "Süt",
+    "categoryTr": "Süt Ürünü"
+  },
+  {
+    "id": "yogurt",
+    "nameTr": "Yoğurt",
+    "categoryTr": "Süt Ürünü"
+  },
+  {
+    "id": "kasar_peyniri",
+    "nameTr": "Kaşar peyniri",
+    "categoryTr": "Süt Ürünü"
+  },
+  {
+    "id": "yumurta",
+    "nameTr": "Yumurta",
+    "categoryTr": "Yumurta"
+  },
+  {
+    "id": "antep_fistigi",
+    "nameTr": "Antep fıstığı",
+    "categoryTr": "Kuruyemiş"
+  },
+  {
+    "id": "ceviz",
+    "nameTr": "Ceviz",
+    "categoryTr": "Kuruyemiş"
+  },
+  {
+    "id": "findik",
+    "nameTr": "Fındık",
+    "categoryTr": "Kuruyemiş"
+  },
+  {
+    "id": "kereviz",
+    "nameTr": "Kereviz",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "susam",
+    "nameTr": "Susam",
+    "categoryTr": "Tohum"
+  },
+  {
+    "id": "kirmizi_mercimek",
+    "nameTr": "Kırmızı mercimek",
+    "categoryTr": "Bakliyat"
+  },
+  {
+    "id": "nohut",
+    "nameTr": "Nohut",
+    "categoryTr": "Bakliyat"
+  },
+  {
+    "id": "kuru_fasulye",
+    "nameTr": "Kuru fasulye",
+    "categoryTr": "Bakliyat"
+  },
+  {
+    "id": "pirinc",
+    "nameTr": "Pirinç",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "pirinc_unu",
+    "nameTr": "Pirinç unu",
+    "categoryTr": "Tahıl"
+  },
+  {
+    "id": "sogan",
+    "nameTr": "Kuru soğan",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "havuc",
+    "nameTr": "Havuç",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "patates",
+    "nameTr": "Patates",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "sarimsak",
+    "nameTr": "Sarımsak",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "yesil_biber",
+    "nameTr": "Yeşil biber",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "domates",
+    "nameTr": "Domates",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "domates_salcasi",
+    "nameTr": "Domates salçası",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "biber_salcasi",
+    "nameTr": "Biber salçası",
+    "categoryTr": "Sebze"
+  },
+  {
+    "id": "sivi_yag",
+    "nameTr": "Sıvı yağ (ayçiçek)",
+    "categoryTr": "Yağ"
+  },
+  {
+    "id": "zeytinyagi",
+    "nameTr": "Zeytinyağı",
+    "categoryTr": "Yağ"
+  },
+  {
+    "id": "dana_eti",
+    "nameTr": "Dana eti",
+    "categoryTr": "Et"
+  },
+  {
+    "id": "kuzu_eti",
+    "nameTr": "Kuzu eti",
+    "categoryTr": "Et"
+  },
+  {
+    "id": "tavuk_gogsu",
+    "nameTr": "Tavuk göğsü",
+    "categoryTr": "Et"
+  },
+  {
+    "id": "nane",
+    "nameTr": "Nane",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "kirmizi_toz_biber",
+    "nameTr": "Kırmızı toz biber",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "pul_biber",
+    "nameTr": "Pul biber",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "karabiber",
+    "nameTr": "Karabiber",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "kekik",
+    "nameTr": "Kekik",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "tarcin",
+    "nameTr": "Tarçın",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "vanilya",
+    "nameTr": "Vanilya",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "tuz",
+    "nameTr": "Tuz",
+    "categoryTr": "Baharat"
+  },
+  {
+    "id": "toz_seker",
+    "nameTr": "Toz şeker",
+    "categoryTr": "Şekerleme"
+  },
+  {
+    "id": "pudra_sekeri",
+    "nameTr": "Pudra şekeri",
+    "categoryTr": "Şekerleme"
+  },
+  {
+    "id": "limon_suyu",
+    "nameTr": "Limon suyu",
+    "categoryTr": "Meyve"
+  },
+  {
+    "id": "sirke",
+    "nameTr": "Sirke",
+    "categoryTr": "Katkı"
+  },
+  {
+    "id": "et_suyu_bulyon",
+    "nameTr": "Et suyu bulyon / tablet",
+    "categoryTr": "Hazır Ürün"
+  },
+  {
+    "id": "tavuk_bulyon",
+    "nameTr": "Tavuk bulyon",
+    "categoryTr": "Hazır Ürün"
+  },
+  {
+    "id": "et_suyu",
+    "nameTr": "Et suyu (hazır bulyon belirtilmemiş)",
+    "categoryTr": "Çorba Temeli"
+  },
+  {
+    "id": "tavuk_suyu",
+    "nameTr": "Tavuk suyu (hazır bulyon belirtilmemiş)",
+    "categoryTr": "Çorba Temeli"
+  },
+  {
+    "id": "margarin",
+    "nameTr": "Margarin",
+    "categoryTr": "Yağ"
+  },
+  {
+    "id": "nisasta_belirtilmemis",
+    "nameTr": "Nişasta (türü belirtilmemiş)",
+    "categoryTr": "Tahıl"
+  }
+]
