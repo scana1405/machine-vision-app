@@ -1,6 +1,6 @@
 /** Uygulama kimliği ve sabit güvenlik metinleri (DESIGN.md §4.D, §4.E, §5, §6). */
 
-export const appName = 'Tepsi';
+export const appName = 'Tepsijen';
 
 export const subtitle = 'İZÜ Yemekhane · Reçete Tabanlı Alerjen Rehberi';
 

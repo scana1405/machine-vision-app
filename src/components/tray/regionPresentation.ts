@@ -1,5 +1,6 @@
 import { UPPER_CATEGORY_LABELS_TR } from '../../types/taxonomy';
 import type { AnalyzedRegion } from '../../types/analysis';
+import { formatConfidencePct } from '../common/ConfidenceMetric';
 
 /** Bölgenin kullanıcıya görünen yemek adı (kart ve a11y için). */
 export function getRegionTitle(region: AnalyzedRegion): string {
@@ -13,8 +14,8 @@ function categoryName(region: AnalyzedRegion): string | undefined {
   return region.upperCategory ? UPPER_CATEGORY_LABELS_TR[region.upperCategory]?.nameTr : undefined;
 }
 
-function pct(v: number): number {
-  return Math.round(v * 100);
+function pct(v: number): string {
+  return formatConfidencePct(v);
 }
 
 /** Tepsi kanvasındaki kompakt kutu etiketi. */

@@ -1,9 +1,10 @@
 {
   "expo": {
-    "name": "Tepsi",
+    "name": "Tepsijen",
     "slug": "tepsi",
     "version": "1.0.0",
     "scheme": "tepsi",
+    "icon": "./assets/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F6F2EA",
@@ -18,6 +19,10 @@
     },
     "android": {
       "package": "tr.edu.izu.tepsi",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F6F2EA"
+      },
       "permissions": ["CAMERA"]
     },
     "web": {
@@ -32,14 +37,14 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Tepsi, yemekhane tepsinizin fotoğrafını çekebilmek için kameranıza erişmek istiyor.",
+          "cameraPermission": "Tepsijen, yemekhane tepsinizin fotoğrafını çekebilmek için kameranıza erişmek istiyor.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Tepsi, analiz edilecek tepsi fotoğrafını seçebilmek için fotoğraf galerinize erişmek istiyor."
+          "photosPermission": "Tepsijen, analiz edilecek tepsi fotoğrafını seçebilmek için fotoğraf galerinize erişmek istiyor."
         }
       ]
     ],

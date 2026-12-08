@@ -7,7 +7,7 @@ import { iconStrokeWidth, radii, spacing, touchTarget } from '../../theme/tokens
 import { ambiguousHeaderTr, ambiguousStaffConsultationTr } from '../../theme/brand';
 import type { AnalyzedRegion } from '../../types/analysis';
 import type { ResolvedDishAllergenReport } from '../../types/database';
-import { ConfidenceMetric } from '../common/ConfidenceMetric';
+import { ConfidenceMetric, formatConfidencePct } from '../common/ConfidenceMetric';
 import { SectionHeader } from '../common/SectionHeader';
 import { AllergenBadge } from './AllergenBadge';
 import { IngredientList } from './IngredientList';
@@ -27,7 +27,7 @@ function CandidateCard({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      accessibilityLabel={`Aday: ${report.dishNameTr}, yüzde ${Math.round(report.confidence * 100)}. İçindekiler ve kaynakları ${selected ? 'gizle' : 'göster'}`}
+      accessibilityLabel={`Aday: ${report.dishNameTr}, yüzde ${formatConfidencePct(report.confidence)}. İçindekiler ve kaynakları ${selected ? 'gizle' : 'göster'}`}
       style={[styles.candidate, { borderColor: selected ? brand.primary : surfaces.border }]}
     >
       <Text style={styles.candidateName}>{report.dishNameTr}</Text>

@@ -1,9 +1,9 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { BookOpen, Camera, Images, SlidersHorizontal } from 'lucide-react-native';
 import { useAppStore } from '../store/useAppStore';
-import { brand, ink, surfaces } from '../theme/colors';
+import { ink, surfaces } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { cardPadding, hairline, radii, screenPaddingX, spacing } from '../theme/tokens';
 import * as brandText from '../theme/brand';
@@ -15,15 +15,9 @@ import { CaptureHintCard } from '../components/home/CaptureHintCard';
 import { RecentScansList } from '../components/home/RecentScansList';
 import { pickTrayImageFromLibrary } from './helpers/pickTrayImage';
 
-function serverLabel(apiBaseUrl: string): string {
-  const host = apiBaseUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  return host ? `Sunucu · ${host}` : 'Sunucu adresi girilmedi · Ayarlar';
-}
-
-/** Ana ekran: marka, tepsi eylemleri, çekim ipucu, sunucu bağlantısı ve son taramalar. */
+/** Ana ekran: marka, tepsi eylemleri, çekim ipucu ve son taramalar. */
 export function HomeScreen() {
   const router = useRouter();
-  const apiBaseUrl = useAppStore((s) => s.apiBaseUrl);
   const history = useAppStore((s) => s.history);
   const startAnalysis = useAppStore((s) => s.startAnalysis);
   const openHistoryEntry = useAppStore((s) => s.openHistoryEntry);
@@ -103,18 +97,6 @@ export function HomeScreen() {
 
         <CaptureHintCard />
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Aktif sunucu: ${serverLabel(apiBaseUrl)}`}
-          accessibilityHint="Sunucu ayarlarını açar"
-          onPress={() => router.push('/settings')}
-          style={({ pressed }) => [styles.engineRow, pressed && styles.engineRowPressed]}
-        >
-          <Text style={styles.engineText} numberOfLines={1}>
-            {serverLabel(apiBaseUrl)}
-          </Text>
-        </Pressable>
-
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Son Taramalar</Text>
           {recent.length > 0 ? (
@@ -160,18 +142,6 @@ const styles = StyleSheet.create({
   illustration: { alignItems: 'center', paddingTop: spacing.xs },
   heroBody: { ...typography.body, color: ink.secondary, flexShrink: 1 },
   heroActions: { gap: spacing.md },
-  engineRow: {
-    minHeight: 44,
-    justifyContent: 'center',
-    alignSelf: 'flex-start',
-    paddingHorizontal: spacing.md,
-    borderRadius: radii.badge,
-    borderWidth: hairline,
-    borderColor: surfaces.border,
-    backgroundColor: surfaces.card,
-  },
-  engineRowPressed: { backgroundColor: brand.primaryTint },
-  engineText: { ...typography.monoMetric, color: ink.secondary },
   section: { gap: spacing.sm },
   sectionTitle: { ...typography.sectionTitle, color: ink.primary },
   emptyText: { ...typography.body, color: ink.secondary },

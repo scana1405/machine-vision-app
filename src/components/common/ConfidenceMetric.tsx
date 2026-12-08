@@ -10,9 +10,16 @@ interface ConfidenceMetricProps {
   tone?: 'default' | 'inverse';
 }
 
-/** Monospaced güven göstergesi: "%94". */
+/** 0..1 arası güveni tam sayıya yuvarlamadan yüzdeye çevirir (örn. 0.9956 -> "99.56", 0.96 -> "96"). */
+export function formatConfidencePct(value: number): string {
+  const clamped = Math.max(0, Math.min(1, value));
+  const scaled = Math.trunc(clamped * 10000) / 100;
+  return Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(2).replace(/0+$/, '');
+}
+
+/** Monospaced güven göstergesi: "%99.56". */
 export function ConfidenceMetric({ value, label, tone = 'default' }: ConfidenceMetricProps) {
-  const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
+  const pct = formatConfidencePct(value);
   const color = tone === 'inverse' ? ink.inverse : ink.primary;
   const labelColor = tone === 'inverse' ? ink.inverse : ink.muted;
   return (

@@ -6,7 +6,7 @@ import { fontFamilies, typography } from '../../theme/typography';
 import { iconStrokeWidth, radii, screenPaddingX, spacing } from '../../theme/tokens';
 import type { AnalyzedRegion } from '../../types/analysis';
 import { CategoryEyebrow } from '../common/CategoryEyebrow';
-import { ConfidenceMetric } from '../common/ConfidenceMetric';
+import { ConfidenceMetric, formatConfidencePct } from '../common/ConfidenceMetric';
 import { RegionThumbnail } from './RegionThumbnail';
 import { getAllergenCount, getRegionA11yLabel, getRegionTitle } from './regionPresentation';
 
@@ -30,8 +30,8 @@ function ConfidenceLine({ region }: { region: AnalyzedRegion }) {
   }
   if (region.state === 'AMBIGUOUS') {
     const [a, b] = region.candidates;
-    const pa = Math.round((a?.confidence ?? 0) * 100);
-    const pb = Math.round((b?.confidence ?? 0) * 100);
+    const pa = formatConfidencePct(a?.confidence ?? 0);
+    const pb = formatConfidencePct(b?.confidence ?? 0);
     return <Text style={styles.mono}>{`%${pa} / %${pb}`}</Text>;
   }
   if (region.state === 'UNKNOWN_WITH_CATEGORY' && region.upperCategoryConfidence > 0) {
