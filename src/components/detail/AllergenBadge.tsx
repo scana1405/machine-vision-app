@@ -122,9 +122,10 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: radii.badge,
     borderWidth: 1,
-    flexShrink: 0,
+    maxWidth: '100%',
+    flexShrink: 1,
   },
-  compactText: { ...typography.caption },
+  compactText: { ...typography.caption, flexShrink: 1 },
   card: {
     padding: spacing.md,
     borderRadius: radii.card,

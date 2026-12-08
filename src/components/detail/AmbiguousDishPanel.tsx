@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
   candidatesStacked: { flexDirection: 'column' },
   candidate: {
     flex: 1,
+    minWidth: 0,
     minHeight: touchTarget,
     padding: spacing.md,
     gap: spacing.sm,
