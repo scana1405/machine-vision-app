@@ -27,14 +27,21 @@ export function ResultsScreen() {
   const analysis = useAppStore((s) => s.analysis);
   const cancelAnalysis = useAppStore((s) => s.cancelAnalysis);
   const clearAnalysis = useAppStore((s) => s.clearAnalysis);
+  const leavingRef = useRef(false);
 
   useEffect(() => {
-    if (analysis.status === 'idle') router.replace('/');
+    if (analysis.status !== 'idle') {
+      leavingRef.current = false;
+      return;
+    }
+    if (!leavingRef.current) router.replace('/');
   }, [analysis.status, router]);
 
   const goHome = useCallback(() => {
+    leavingRef.current = true;
+    clearAnalysis();
     router.replace('/');
-  }, [router]);
+  }, [clearAnalysis, router]);
 
   if (analysis.status === 'analyzing') {
     return (
@@ -43,6 +50,7 @@ export function ResultsScreen() {
           {...(analysis.sourceImageUri ? { sourceImageUri: analysis.sourceImageUri } : {})}
           {...(analysis.progress ? { progress: analysis.progress } : {})}
           onCancel={() => {
+            leavingRef.current = true;
             cancelAnalysis();
             if (router.canGoBack()) router.back();
             else router.replace('/');
@@ -63,8 +71,9 @@ export function ResultsScreen() {
             action={{
               label: 'Sunucu Ayarlarını Aç',
               onPress: () => {
+                leavingRef.current = true;
                 clearAnalysis();
-                router.push('/settings');
+                router.replace('/settings');
               },
             }}
           />
@@ -73,6 +82,7 @@ export function ResultsScreen() {
               label="Tekrar Çek"
               variant="secondary"
               onPress={() => {
+                leavingRef.current = true;
                 clearAnalysis();
                 router.replace('/camera');
               }}

@@ -40,8 +40,8 @@ export function RecipeSourcesAccordion({ sources, initiallyOpen = false }: Recip
       </Pressable>
       {open ? (
         <View style={styles.list}>
-          {sources.map((s) => (
-            <View key={s.url} style={styles.item}>
+          {sources.map((s, idx) => (
+            <View key={`${s.url}-${idx}`} style={styles.item}>
               <Pressable
                 onPress={() => openUrl(s.url)}
                 accessibilityRole="link"

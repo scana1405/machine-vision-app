@@ -24,7 +24,7 @@ export function DecisionRationale({ region, thresholds: t }: DecisionRationalePr
   if (c2) metrics.push(`p2=${f(c2.confidence)}`);
   if (t && region.state === 'CONFIDENT') metrics.push(`τ_dish=${f(t.dishConfidentMin)}`);
   if (t && region.state === 'AMBIGUOUS') {
-    metrics.push(`δ_ambig=${f(t.ambiguityMaxMargin)}`, `p1≥${f(t.ambiguityMinTop1)}`, `p2≥${f(t.ambiguityMinTop2)}`);
+    metrics.push(`δ_ambig=${f(t.ambiguityMaxMargin)}`, `p2≥${f(t.ambiguityMinTop2)}`);
   }
   if (t && region.state === 'UNKNOWN_WITH_CATEGORY') metrics.push(`τ_dish=${f(t.dishConfidentMin)}`);
   metrics.push(`tespit=${f(region.detectionConfidence)}`);
