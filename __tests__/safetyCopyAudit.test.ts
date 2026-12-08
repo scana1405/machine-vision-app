@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * Güvenlik metni, LLM yasağı, yerel DB yokluğu ve anti-slop denetimi.
+ * Güvenlik metni, LLM yasağı, yerel DB yokluğu ve arayüz bütünlük denetimi.
  */
 import * as fs from 'fs';
 import * as path from 'path';

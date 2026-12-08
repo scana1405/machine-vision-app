@@ -1,6 +1,6 @@
 import { RestApiInferenceAdapter } from '../src/services/inference/RestApiInferenceAdapter';
 import { isInferenceError } from '../src/services/inference/errors';
-import sampleResponse from '../backend-contract/sample_response.json';
+import sampleResponse from './fixtures/sample_response.json';
 
 const REQUEST = { imageUri: 'file:///tray.jpg', imageWidth: 1280, imageHeight: 960 };
 

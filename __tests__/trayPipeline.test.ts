@@ -1,6 +1,6 @@
 import { runTrayAnalysis } from '../src/services/pipeline/TrayAnalysisPipeline';
 import type { BackendTrayAnalysisResponse, TrayBackendClient } from '../src/types/inference';
-import sampleResponse from '../backend-contract/sample_response.json';
+import sampleResponse from './fixtures/sample_response.json';
 
 function makeClient(resp: BackendTrayAnalysisResponse): TrayBackendClient {
   return {
