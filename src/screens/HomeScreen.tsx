@@ -3,7 +3,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { BookOpen, Camera, Images, SlidersHorizontal } from 'lucide-react-native';
 import { useAppStore } from '../store/useAppStore';
-import type { MockScenarioId } from '../types/inference';
 import { brand, ink, surfaces } from '../theme/colors';
 import { typography } from '../theme/typography';
 import { cardPadding, hairline, radii, screenPaddingX, spacing } from '../theme/tokens';
@@ -13,27 +12,20 @@ import { EditorialButton } from '../components/common/EditorialButton';
 import { IconButton } from '../components/common/IconButton';
 import { TrayIllustrationSvg } from '../components/home/TrayIllustrationSvg';
 import { CaptureHintCard } from '../components/home/CaptureHintCard';
-import { ScenarioStrip } from '../components/home/ScenarioStrip';
 import { RecentScansList } from '../components/home/RecentScansList';
 import { pickTrayImageFromLibrary } from './helpers/pickTrayImage';
 
-function engineLabel(mode: string, apiBaseUrl: string): string {
-  if (mode === 'mock') return 'Motor: Mock (Demo)';
-  if (mode === 'rest_api') {
-    const host = apiBaseUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-    return host ? `REST API · ${host}` : 'REST API · adres girilmedi';
-  }
-  return 'Motor: On-Device (Yakında)';
+function serverLabel(apiBaseUrl: string): string {
+  const host = apiBaseUrl.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+  return host ? `Sunucu · ${host}` : 'Sunucu adresi girilmedi · Ayarlar';
 }
 
-/** Ana ekran: marka, tepsi eylemleri, çekim ipucu, demo senaryoları ve son taramalar. */
+/** Ana ekran: marka, tepsi eylemleri, çekim ipucu, sunucu bağlantısı ve son taramalar. */
 export function HomeScreen() {
   const router = useRouter();
-  const engineMode = useAppStore((s) => s.engineMode);
   const apiBaseUrl = useAppStore((s) => s.apiBaseUrl);
   const history = useAppStore((s) => s.history);
   const startAnalysis = useAppStore((s) => s.startAnalysis);
-  const startDemoScenario = useAppStore((s) => s.startDemoScenario);
   const openHistoryEntry = useAppStore((s) => s.openHistoryEntry);
   const clearScanHistory = useAppStore((s) => s.clearScanHistory);
 
@@ -41,11 +33,6 @@ export function HomeScreen() {
     const picked = await pickTrayImageFromLibrary();
     if (!picked) return;
     void startAnalysis({ imageUri: picked.uri, imageWidth: picked.width, imageHeight: picked.height });
-    router.push('/results');
-  };
-
-  const handleScenario = (id: MockScenarioId): void => {
-    void startDemoScenario(id);
     router.push('/results');
   };
 
@@ -84,7 +71,7 @@ export function HomeScreen() {
             <IconButton
               icon={SlidersHorizontal}
               onPress={() => router.push('/settings')}
-              accessibilityLabel="Model ve Ayarlar"
+              accessibilityLabel="Sunucu ve Ayarlar"
             />
           </View>
         </View>
@@ -94,8 +81,8 @@ export function HomeScreen() {
             <TrayIllustrationSvg width={240} />
           </View>
           <Text style={styles.heroBody}>
-            Tepsinizin fotoğrafını çekin; tanınan yemekler kayıtlı reçetelerle eşleştirilir ve olası alerjenler
-            reçete veritabanından türetilir.
+            Tepsinizin fotoğrafını çekin; sunucu tepsideki yemekleri tanır, reçete veritabanıyla eşleştirir ve olası
+            alerjenleri gösterir.
           </Text>
           <View style={styles.heroActions}>
             <EditorialButton
@@ -118,23 +105,15 @@ export function HomeScreen() {
 
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Aktif çıkarım motoru: ${engineLabel(engineMode, apiBaseUrl)}`}
-          accessibilityHint="Ayarları açar"
+          accessibilityLabel={`Aktif sunucu: ${serverLabel(apiBaseUrl)}`}
+          accessibilityHint="Sunucu ayarlarını açar"
           onPress={() => router.push('/settings')}
           style={({ pressed }) => [styles.engineRow, pressed && styles.engineRowPressed]}
         >
           <Text style={styles.engineText} numberOfLines={1}>
-            {engineLabel(engineMode, apiBaseUrl)}
+            {serverLabel(apiBaseUrl)}
           </Text>
         </Pressable>
-
-        {engineMode === 'mock' ? (
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Demo Senaryoları</Text>
-            <Text style={styles.sectionNote}>Fotoğrafsız, hazır model çıktısıyla çalışır</Text>
-            <ScenarioStrip onSelect={handleScenario} />
-          </View>
-        ) : null}
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Son Taramalar</Text>
@@ -195,6 +174,5 @@ const styles = StyleSheet.create({
   engineText: { ...typography.monoMetric, color: ink.secondary },
   section: { gap: spacing.sm },
   sectionTitle: { ...typography.sectionTitle, color: ink.primary },
-  sectionNote: { ...typography.caption, color: ink.secondary, marginBottom: spacing.xs },
   emptyText: { ...typography.body, color: ink.secondary },
 });

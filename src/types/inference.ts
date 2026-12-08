@@ -1,4 +1,5 @@
-import type { ThresholdConfig } from './decision';
+import type { EvaluatedRegion, ThresholdConfig } from './decision';
+import type { BackendCatalogResponse, RegionAllergenResolution, ResolvedAllergenWarning } from './database';
 import type { UpperCategoryId } from './taxonomy';
 
 /** Görüntü boyutundan bağımsız [0.0, 1.0] normalize sınırlayıcı kutu. */
@@ -13,39 +14,16 @@ export interface NormalizedBoundingBox {
   height: number;
 }
 
-/** Üst kategori tahmini. */
-export interface CategoryPrediction {
-  categoryId: UpperCategoryId;
-  /** [0.0, 1.0] arası olasılık / güven skoru. */
-  confidence: number;
+/** Sunucudan gelen çözümlenmiş tek bölge. */
+export interface BackendAnalyzedRegion extends EvaluatedRegion {
+  resolution: RegionAllergenResolution;
 }
 
-/** Alt sınıf (yemek) tahmini. */
-export interface DishPrediction {
-  /** dishes.json içindeki kanonik ID veya 'diger'. */
-  dishId: string;
-  /** [0.0, 1.0] arası olasılık / güven skoru. */
-  confidence: number;
-}
-
-/** Modelin tespit ettiği ham bölge. Alerjen alanı İÇERMEZ. */
-export interface RawDetectedRegion {
-  /** Tepsi içindeki benzersiz bölge kimliği (örn. "reg_1"). */
-  regionId: string;
-  bbox: NormalizedBoundingBox;
-  /** Nesne/bölge tespit güven skoru [0.0, 1.0]. */
-  detectionConfidence: number;
-  /** Üst kategori tahminleri (azalan sırada, en az top-2). */
-  categoryPredictions: CategoryPrediction[];
-  /** Yemek tahminleri (azalan sırada, en az top-3). */
-  dishPredictions: DishPrediction[];
-}
-
-/** Mock, REST ve On-Device adapter'larının döndürdüğü ortak ham yanıt. */
-export interface RawTrayInferenceResponse {
+/** POST /v1/analyze-tray sunucu yanıtı (tüm model + DB çözümlemesi sunucuda yapılır). */
+export interface BackendTrayAnalysisResponse {
   /** Sözleşme versiyonu — uyumsuzluk kontrolü için. */
-  schemaVersion: '1.0.0';
-  /** Model tanımlayıcısı (örn. "mock-v1"). */
+  schemaVersion: '2.0.0';
+  /** Model tanımlayıcısı (örn. "izu-tray-yolo11-hier"). */
   modelName: string;
   modelVersion: string;
   /** Çıkarım süresi (milisaniye). */
@@ -55,11 +33,17 @@ export interface RawTrayInferenceResponse {
     width: number;
     height: number;
   };
-  /** Tepside ayrıştırılan yemek bölgeleri. */
-  regions: RawDetectedRegion[];
+  /** Gürültü filtresiyle elenen bölge sayısı. */
+  discardedRegionCount: number;
+  /** Sunucunun kullandığı karar eşikleri (opsiyonel). */
+  thresholds?: ThresholdConfig;
+  /** Tepsideki çözümlenmiş yemek bölgeleri. */
+  regions: BackendAnalyzedRegion[];
+  /** Tepsi geneli birleşik olası alerjen özeti. */
+  trayAllergenSummary: ResolvedAllergenWarning[];
 }
 
-/** Çıkarım isteği. */
+/** Analiz isteği. */
 export interface InferenceRequest {
   imageUri: string;
   imageWidth: number;
@@ -68,29 +52,24 @@ export interface InferenceRequest {
   signal?: AbortSignal;
 }
 
-/** Çıkarım motoru kimliği. */
-export type EngineId = 'mock' | 'rest_api' | 'on_device';
-
 /** Bağlantı / sağlık kontrolü sonucu. */
 export interface HealthCheckResult {
   ok: boolean;
   /** Kullanıcıya gösterilecek Türkçe ayrıntı. */
   detailTr: string;
-  /** Bağlı model bilgisi (örn. "izu-tray-yolo11-hier 1.0.0"). */
+  /** Bağlı model bilgisi (örn. "izu-tray-yolo11-hier v1.0.0"). */
   modelInfo?: string;
 }
 
-/** Tüm çıkarım motorlarının uyduğu arayüz (Strategy). */
-export interface InferenceEngine {
-  readonly id: EngineId;
-  readonly displayNameTr: string;
-  analyzeTray(request: InferenceRequest): Promise<RawTrayInferenceResponse>;
+/** Sunucu istemci arayüzü. */
+export interface TrayBackendClient {
+  analyzeTray(request: InferenceRequest): Promise<BackendTrayAnalysisResponse>;
   checkHealth(): Promise<HealthCheckResult>;
-  /** GET /v1/model-info (§5.2). Yalnızca destekleyen motorlarda (REST API) bulunur. */
-  getModelInfo?(): Promise<ModelInfoResponse>;
+  getModelInfo(): Promise<ModelInfoResponse>;
+  getCatalog(signal?: AbortSignal): Promise<BackendCatalogResponse>;
 }
 
-/** GET /v1/health yanıtı (§5.1). */
+/** GET /v1/health yanıtı. */
 export interface HealthResponse {
   status: string;
   modelLoaded: boolean;
@@ -99,23 +78,23 @@ export interface HealthResponse {
   schemaVersion: string;
 }
 
-/** GET /v1/model-info yanıtı (§5.2). */
+/** GET /v1/model-info yanıtı. */
 export interface ModelInfoResponse {
   modelName: string;
   modelVersion: string;
   supportedCategories: UpperCategoryId[];
   supportedDishIds: string[];
-  recommendedThresholds: ThresholdConfig;
+  recommendedThresholds?: ThresholdConfig;
 }
 
-/** REST API hata kodları (§5.3). */
+/** REST API hata kodları. */
 export type ApiErrorCode =
   | 'IMAGE_TOO_BLURRY'
   | 'INVALID_IMAGE'
   | 'MODEL_NOT_READY'
   | 'INTERNAL_ERROR';
 
-/** REST API hata yanıtı gövdesi (§5.3). */
+/** REST API hata yanıtı gövdesi. */
 export interface ApiErrorResponse {
   error: {
     code: ApiErrorCode;
@@ -123,10 +102,3 @@ export interface ApiErrorResponse {
     message: string;
   };
 }
-
-/** Mock adapter'ın 4 akademik demo senaryosu. */
-export type MockScenarioId =
-  | 'standard_tray'
-  | 'ambiguous_tray'
-  | 'unknown_tray'
-  | 'source_discrepancy_tray';

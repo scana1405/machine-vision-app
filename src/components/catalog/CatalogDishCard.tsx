@@ -5,7 +5,6 @@ import { allergenSeverityColors, brand, ink, surfaces } from '../../theme/colors
 import { typography } from '../../theme/typography';
 import { cardPadding, hairline, iconStrokeWidth, radii, spacing, touchTarget } from '../../theme/tokens';
 import { recipeBasedAllergensLabelTr, sourceVariantLabelTr } from '../../theme/brand';
-import { getDishById } from '../../data';
 import { CategoryEyebrow } from '../common/CategoryEyebrow';
 import { AllergenBadge } from '../detail/AllergenBadge';
 import { IngredientList } from '../detail/IngredientList';
@@ -14,20 +13,21 @@ import type { CatalogDishEntry } from './catalogData';
 
 interface CatalogDishCardProps {
   entry: CatalogDishEntry;
+  allDishes: readonly CatalogDishEntry[];
   expanded: boolean;
   onToggle: (dishId: string) => void;
   onOpenSimilar: (dishId: string) => void;
 }
 
-/** Genişleyebilir yemek kartı: özet satırında kompakt rozetler, açılınca reçete ayrıntıları. */
-export function CatalogDishCard({ entry, expanded, onToggle, onOpenSimilar }: CatalogDishCardProps) {
-  const { dish, report } = entry;
+/** Genişleyebilir yemek kartı (sunucudan gelen katalog verisini gösterir). */
+export function CatalogDishCard({ entry, allDishes, expanded, onToggle, onOpenSimilar }: CatalogDishCardProps) {
+  const dish = entry;
   const Chevron = expanded ? ChevronUp : ChevronDown;
-  const standard = report.allergens.filter((a) => a.certaintyType === 'standard');
-  const variants = report.allergens.filter((a) => a.certaintyType === 'source_variant');
+  const standard = dish.allergens.filter((a) => a.certaintyType === 'standard');
+  const variants = dish.allergens.filter((a) => a.certaintyType === 'source_variant');
   const similar = dish.visuallySimilarDishIds
-    .map((id) => getDishById(id))
-    .filter((d): d is NonNullable<typeof d> => d !== undefined);
+    .map((id) => allDishes.find((d) => d.id === id))
+    .filter((d): d is CatalogDishEntry => d !== undefined);
 
   return (
     <View style={[styles.card, expanded && styles.cardOpen]}>
@@ -38,7 +38,7 @@ export function CatalogDishCard({ entry, expanded, onToggle, onOpenSimilar }: Ca
         }}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
-        accessibilityLabel={`${dish.nameTr}, ${report.allergens.length} olası alerjen grubu`}
+        accessibilityLabel={`${dish.nameTr}, ${dish.allergens.length} olası alerjen grubu`}
         accessibilityHint={expanded ? 'Reçete ayrıntılarını gizle' : 'Reçete ayrıntılarını göster'}
         style={styles.head}
       >
@@ -47,10 +47,10 @@ export function CatalogDishCard({ entry, expanded, onToggle, onOpenSimilar }: Ca
           <Text style={styles.name}>{dish.nameTr}</Text>
           <Text style={styles.desc}>{dish.shortDescriptionTr}</Text>
           <View style={styles.badges}>
-            {report.allergens.length === 0 ? (
+            {dish.allergens.length === 0 ? (
               <Text style={styles.noneText}>Kayıtlı temel reçetede TGK alerjeni eşleşmedi</Text>
             ) : (
-              report.allergens.map((w) => <AllergenBadge key={w.allergen.id} warning={w} compact />)
+              dish.allergens.map((w) => <AllergenBadge key={w.allergen.id} warning={w} compact />)
             )}
           </View>
         </View>
@@ -61,7 +61,7 @@ export function CatalogDishCard({ entry, expanded, onToggle, onOpenSimilar }: Ca
         <View style={styles.body}>
           <View style={styles.block}>
             <Text style={styles.blockTitle}>{recipeBasedAllergensLabelTr}</Text>
-            {report.allergens.length === 0 ? (
+            {dish.allergens.length === 0 ? (
               <AllergenBadge tier="none_listed" />
             ) : (
               <>
@@ -74,15 +74,17 @@ export function CatalogDishCard({ entry, expanded, onToggle, onOpenSimilar }: Ca
                 ))}
               </>
             )}
-            {report.sourceDiscrepancySummaryTr ? (
-              <Text style={styles.discrepancy}>{report.sourceDiscrepancySummaryTr}</Text>
+            {dish.sourceDiscrepancySummaryTr ? (
+              <Text style={styles.discrepancy}>{dish.sourceDiscrepancySummaryTr}</Text>
             ) : null}
           </View>
 
-          <View style={styles.block}>
-            <Text style={styles.blockTitle}>İçindekiler</Text>
-            <IngredientList dishId={dish.id} />
-          </View>
+          {dish.ingredients.length > 0 ? (
+            <View style={styles.block}>
+              <Text style={styles.blockTitle}>İçindekiler</Text>
+              <IngredientList ingredients={dish.ingredients} allergens={dish.allergens} />
+            </View>
+          ) : null}
 
           {similar.length > 0 ? (
             <View style={styles.block}>

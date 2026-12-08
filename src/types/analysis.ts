@@ -1,9 +1,8 @@
 import type { EvaluatedRegion, ThresholdConfig } from './decision';
 import type { RegionAllergenResolution, ResolvedAllergenWarning } from './database';
-import type { EngineId, MockScenarioId } from './inference';
 
 /** Analiz hattı adım kimliği. */
-export type AnalysisStepId = 'preprocess' | 'segment' | 'classify' | 'resolve' | 'crop';
+export type AnalysisStepId = 'preprocess' | 'analyze' | 'crop';
 
 /** Analiz ilerleme bildirimi (UI ilerleme listesi için). */
 export interface AnalysisProgress {
@@ -16,7 +15,7 @@ export interface AnalysisProgress {
   total: number;
 }
 
-/** Karar + alerjen çözümlemesi + küçük görsel birleşimi. */
+/** Sunucudan dönen karar + alerjen çözümlemesi + yerelde kırpılmış küçük görsel. */
 export interface AnalyzedRegion extends EvaluatedRegion {
   /** Kullanıcıya görünen 1 tabanlı sıra numarası. */
   displayIndex: number;
@@ -33,18 +32,15 @@ export interface TrayAnalysisResult {
   imageUri: string;
   imageWidth: number;
   imageHeight: number;
-  engineId: EngineId;
   modelName: string;
   modelVersion: string;
   inferenceTimeMs: number;
-  /** Analizde kullanılan eşikler. */
-  thresholds: ThresholdConfig;
-  /** Mock modda hangi demo senaryosunun kullanıldığı. */
-  scenarioId?: MockScenarioId;
+  /** Sunucunun analizde kullandığı eşikler (opsiyonel). */
+  thresholds?: ThresholdConfig;
   regions: AnalyzedRegion[];
   /** Gürültü olarak elenen bölge sayısı. */
   discardedRegionCount: number;
-  /** Tepsi geneli birleşik olası alerjen özeti. */
+  /** Tepsi geneli birleşik olası alerjen özeti (sunucudan gelir). */
   trayAllergenSummary: ResolvedAllergenWarning[];
 }
 

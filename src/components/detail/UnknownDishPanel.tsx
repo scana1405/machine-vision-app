@@ -11,7 +11,7 @@ import {
   unknownWithCategoryBodyTr,
   unknownWithCategoryTitleTr,
 } from '../../theme/brand';
-import { getCategoryById } from '../../data';
+import { UPPER_CATEGORY_LABELS_TR } from '../../types/taxonomy';
 import type { AnalyzedRegion } from '../../types/analysis';
 import { CategoryEyebrow } from '../common/CategoryEyebrow';
 import { EditorialButton } from '../common/EditorialButton';
@@ -23,7 +23,7 @@ interface UnknownDishPanelProps {
 
 /** Durum 3 / 4 — UNKNOWN_WITH_CATEGORY ve UNKNOWN: alerjen listesi YOK, personel yönlendirmesi zorunlu. */
 export function UnknownDishPanel({ region, onRetake }: UnknownDishPanelProps) {
-  const category = region.upperCategory ? getCategoryById(region.upperCategory) : undefined;
+  const category = region.upperCategory ? UPPER_CATEGORY_LABELS_TR[region.upperCategory] : undefined;
   const withCategory = region.state === 'UNKNOWN_WITH_CATEGORY' && category !== undefined;
 
   return (

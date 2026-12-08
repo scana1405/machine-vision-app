@@ -3,30 +3,35 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { allergenSeverityColors, ink, surfaces } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { radii, spacing, touchTarget } from '../../theme/tokens';
-import { getAllergensForIngredient, getDishById, getIngredientById } from '../../data';
+import type { ResolvedAllergenWarning, ResolvedDishIngredient } from '../../types/database';
 
 interface IngredientListProps {
-  dishId: string;
+  ingredients: ResolvedDishIngredient[];
+  allergens?: ResolvedAllergenWarning[];
 }
 
-/** İçindekiler: sade etiketler; alerjen tetikleyen malzemede işaret noktası, değişkenlerde "(değişken)". */
-export function IngredientList({ dishId }: IngredientListProps) {
-  const dish = getDishById(dishId);
+/** İçindekiler (sunucudan gelir): alerjen tetikleyen malzemede işaret noktası, değişkenlerde "(değişken)". */
+export function IngredientList({ ingredients, allergens }: IngredientListProps) {
   const [openNote, setOpenNote] = useState<string | null>(null);
-  if (!dish) return null;
+  if (ingredients.length === 0) return null;
 
-  const activeNote = dish.ingredients.find((e) => e.ingredientId === openNote && e.variantNoteTr);
+  const triggerSet = new Set(
+    (allergens ?? []).flatMap((a) => a.triggerIngredientsTr.map((n) => n.toLocaleLowerCase('tr-TR'))),
+  );
+  const activeNote = ingredients.find((e) => e.ingredientId === openNote && e.variantNoteTr);
 
   return (
     <View style={styles.wrap}>
       <View style={styles.chips}>
-        {dish.ingredients.map((entry) => {
-          const ing = getIngredientById(entry.ingredientId);
-          if (!ing) return null;
-          const trigger = getAllergensForIngredient(entry.ingredientId).length > 0;
+        {ingredients.map((entry) => {
+          const trigger = Boolean(
+            entry.hasAllergen ||
+              (entry.allergenShortNamesTr && entry.allergenShortNamesTr.length > 0) ||
+              triggerSet.has(entry.nameTr.toLocaleLowerCase('tr-TR')),
+          );
           const variant = entry.isOptionalOrSourceVariant;
           const dotColor = variant ? allergenSeverityColors.source_variant.icon : allergenSeverityColors.standard.icon;
-          const label = `${ing.nameTr}${variant ? ' (değişken)' : ''}`;
+          const label = `${entry.nameTr}${variant ? ' (değişken)' : ''}`;
           const content = (
             <>
               {trigger ? <View style={[styles.dot, { backgroundColor: dotColor }]} /> : null}

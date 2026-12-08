@@ -8,24 +8,25 @@ import type { ThresholdConfig } from '../../types/decision';
 
 interface DecisionRationaleProps {
   region: AnalyzedRegion;
-  thresholds: ThresholdConfig;
+  thresholds?: ThresholdConfig;
 }
 
 function f(v: number): string {
   return v.toFixed(2);
 }
 
-/** Karar gerekçesi + ilgili eşik değerleri (jüri şeffaflığı, Yönerge #11). */
+/** Karar gerekçesi + ilgili eşik değerleri (sunucudan gelen verilerle). */
 export function DecisionRationale({ region, thresholds: t }: DecisionRationaleProps) {
-  const metrics: string[] = [`pc1=${f(region.upperCategoryConfidence)}`, `τ_cat=${f(t.categoryMin)}`];
+  const metrics: string[] = [`pc1=${f(region.upperCategoryConfidence)}`];
+  if (t) metrics.push(`τ_cat=${f(t.categoryMin)}`);
   const [c1, c2] = region.candidates;
   if (c1) metrics.push(`p1=${f(c1.confidence)}`);
   if (c2) metrics.push(`p2=${f(c2.confidence)}`);
-  if (region.state === 'CONFIDENT') metrics.push(`τ_dish=${f(t.dishConfidentMin)}`);
-  if (region.state === 'AMBIGUOUS') {
+  if (t && region.state === 'CONFIDENT') metrics.push(`τ_dish=${f(t.dishConfidentMin)}`);
+  if (t && region.state === 'AMBIGUOUS') {
     metrics.push(`δ_ambig=${f(t.ambiguityMaxMargin)}`, `p1≥${f(t.ambiguityMinTop1)}`, `p2≥${f(t.ambiguityMinTop2)}`);
   }
-  if (region.state === 'UNKNOWN_WITH_CATEGORY') metrics.push(`τ_dish=${f(t.dishConfidentMin)}`);
+  if (t && region.state === 'UNKNOWN_WITH_CATEGORY') metrics.push(`τ_dish=${f(t.dishConfidentMin)}`);
   metrics.push(`tespit=${f(region.detectionConfidence)}`);
 
   return (

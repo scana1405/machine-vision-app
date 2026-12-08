@@ -13,7 +13,7 @@ import { UnknownDishPanel } from './UnknownDishPanel';
 
 interface DishDetailPanelProps {
   region: AnalyzedRegion;
-  thresholds: ThresholdConfig;
+  thresholds?: ThresholdConfig;
   onRetake: () => void;
 }
 
@@ -49,7 +49,7 @@ export function DishDetailPanel({ region, thresholds, onRetake }: DishDetailPane
         ) : null}
       </View>
 
-      <DecisionRationale region={region} thresholds={thresholds} />
+      <DecisionRationale region={region} {...(thresholds ? { thresholds } : {})} />
     </Animated.View>
   );
 }

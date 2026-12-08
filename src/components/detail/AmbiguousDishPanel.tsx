@@ -5,7 +5,6 @@ import { brand, decisionColors, ink, surfaces } from '../../theme/colors';
 import { fontFamilies, typography } from '../../theme/typography';
 import { iconStrokeWidth, radii, spacing, touchTarget } from '../../theme/tokens';
 import { ambiguousHeaderTr, ambiguousStaffConsultationTr } from '../../theme/brand';
-import { getDishById } from '../../data';
 import type { AnalyzedRegion } from '../../types/analysis';
 import type { ResolvedDishAllergenReport } from '../../types/database';
 import { ConfidenceMetric } from '../common/ConfidenceMetric';
@@ -53,7 +52,6 @@ export function AmbiguousDishPanel({ region }: { region: AnalyzedRegion }) {
   const c = decisionColors.AMBIGUOUS;
   const stacked = width < 340;
   const chosen = selectedIdx === null ? undefined : res.candidates[selectedIdx];
-  const chosenRecord = chosen ? getDishById(chosen.dishId) : undefined;
 
   return (
     <View style={styles.root}>
@@ -98,11 +96,11 @@ export function AmbiguousDishPanel({ region }: { region: AnalyzedRegion }) {
       {chosen ? (
         <View style={styles.section}>
           <SectionHeader title={`${chosen.dishNameTr} — İçindekiler`} eyebrow="ADAY İNCELEMESİ" />
-          <IngredientList dishId={chosen.dishId} />
+          <IngredientList ingredients={chosen.ingredients} allergens={chosen.allergens} />
           {chosen.sourceDiscrepancySummaryTr ? (
             <Text style={styles.noteText}>{chosen.sourceDiscrepancySummaryTr}</Text>
           ) : null}
-          {chosenRecord ? <RecipeSourcesAccordion sources={chosenRecord.sources} initiallyOpen /> : null}
+          {chosen.sources.length > 0 ? <RecipeSourcesAccordion sources={chosen.sources} initiallyOpen /> : null}
         </View>
       ) : null}
     </View>

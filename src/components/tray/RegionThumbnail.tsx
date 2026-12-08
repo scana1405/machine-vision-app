@@ -1,9 +1,7 @@
 import { Image, StyleSheet, View } from 'react-native';
 import { surfaces } from '../../theme/colors';
 import { radii } from '../../theme/tokens';
-import { DEMO_TRAY_IMAGE_URI } from '../../services/pipeline/TrayAnalysisPipeline';
 import type { AnalyzedRegion } from '../../types/analysis';
-import { DemoTrayArtwork } from './DemoTrayArtwork';
 
 interface RegionThumbnailProps {
   region: AnalyzedRegion;
@@ -20,8 +18,6 @@ export function RegionThumbnail({ region, imageUri, imageWidth, imageHeight, wid
   let content;
   if (region.thumbnailUri) {
     content = <Image source={{ uri: region.thumbnailUri }} style={{ width, height }} resizeMode="cover" />;
-  } else if (imageUri === DEMO_TRAY_IMAGE_URI) {
-    content = <DemoTrayArtwork width={width} height={height} crop={bbox} />;
   } else {
     const regionPxW = bbox.width * imageWidth;
     const regionPxH = bbox.height * imageHeight;

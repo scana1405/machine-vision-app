@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "modelName": "izu-tray-yolo11-hier",
   "modelVersion": "1.0.0",
   "inferenceTimeMs": 142.5,
@@ -7,176 +7,152 @@
     "width": 1280,
     "height": 960
   },
+  "discardedRegionCount": 0,
+  "thresholds": {
+    "detectionMin": 0.45,
+    "categoryMin": 0.65,
+    "dishConfidentMin": 0.72,
+    "ambiguityMinTop1": 0.38,
+    "ambiguityMinTop2": 0.25,
+    "ambiguityMaxMargin": 0.15
+  },
+  "trayAllergenSummary": [
+    {
+      "allergen": {
+        "id": "gluten",
+        "tgkCode": 1,
+        "nameTr": "Gluten içeren tahıllar",
+        "shortNameTr": "Gluten",
+        "descriptionTr": "Buğday, çavdar, arpa, yulaf ve türevleri",
+        "iconName": "Wheat"
+      },
+      "certaintyType": "standard",
+      "triggerIngredientsTr": ["Buğday unu"],
+      "fromDishNamesTr": ["Mercimek Çorbası"],
+      "contributions": [
+        {
+          "dishId": "mercimek_corbasi",
+          "dishNameTr": "Mercimek Çorbası",
+          "certaintyType": "standard",
+          "triggerIngredientsTr": ["Buğday unu"]
+        }
+      ]
+    }
+  ],
   "regions": [
     {
       "regionId": "reg_1",
-      "bbox": {
-        "x": 0.05,
-        "y": 0.06,
-        "width": 0.4,
-        "height": 0.42
-      },
+      "bbox": { "x": 0.05, "y": 0.06, "width": 0.4, "height": 0.42 },
       "detectionConfidence": 0.93,
-      "categoryPredictions": [
-        {
-          "categoryId": "corba",
-          "confidence": 0.97
-        },
-        {
-          "categoryId": "ana_yemek",
-          "confidence": 0.02
-        }
-      ],
-      "dishPredictions": [
-        {
+      "state": "CONFIDENT",
+      "upperCategory": "corba",
+      "upperCategoryConfidence": 0.97,
+      "candidates": [{ "dishId": "mercimek_corbasi", "confidence": 0.96 }],
+      "reasonCode": "CONFIDENT_MATCH",
+      "reasonTr": "Yemek güveni %96 >= 0.72 ve ikinci adayla fark >= 0.15.",
+      "resolution": {
+        "state": "CONFIDENT",
+        "dish": {
           "dishId": "mercimek_corbasi",
-          "confidence": 0.96
+          "dishNameTr": "Mercimek Çorbası",
+          "categoryId": "corba",
+          "confidence": 0.96,
+          "shortDescriptionTr": "Kırmızı mercimek, soğan ve patatesle pişirilen çorba.",
+          "visuallySimilarDishNamesTr": ["Ezogelin Çorbası"],
+          "ingredients": [
+            {
+              "ingredientId": "kirmizi_mercimek",
+              "nameTr": "Kırmızı mercimek",
+              "isOptionalOrSourceVariant": false,
+              "hasAllergen": false
+            },
+            {
+              "ingredientId": "bugday_unu",
+              "nameTr": "Buğday unu",
+              "isOptionalOrSourceVariant": false,
+              "hasAllergen": true,
+              "allergenShortNamesTr": ["Gluten"]
+            }
+          ],
+          "sources": [
+            {
+              "sourceName": "Yemek.com",
+              "url": "https://yemek.com/tarif/mercimek-corbasi/",
+              "accessedAt": "2026-12-05"
+            },
+            {
+              "sourceName": "Nefis Yemek Tarifleri",
+              "url": "https://www.nefisyemektarifleri.com/mercimek-corbasi/",
+              "accessedAt": "2026-12-05"
+            }
+          ],
+          "allergens": [
+            {
+              "allergen": {
+                "id": "gluten",
+                "tgkCode": 1,
+                "nameTr": "Gluten içeren tahıllar",
+                "shortNameTr": "Gluten",
+                "descriptionTr": "Buğday, çavdar, arpa, yulaf ve türevleri",
+                "iconName": "Wheat"
+              },
+              "certaintyType": "standard",
+              "triggerIngredientsTr": ["Buğday unu"],
+              "fromDishNamesTr": ["Mercimek Çorbası"],
+              "contributions": [
+                {
+                  "dishId": "mercimek_corbasi",
+                  "dishNameTr": "Mercimek Çorbası",
+                  "certaintyType": "standard",
+                  "triggerIngredientsTr": ["Buğday unu"]
+                }
+              ]
+            }
+          ],
+          "hasSourceDiscrepancy": false
         },
-        {
-          "dishId": "ezogelin_corbasi",
-          "confidence": 0.025
-        },
-        {
-          "dishId": "yayla_corbasi",
-          "confidence": 0.01
-        }
-      ]
+        "allergens": [
+          {
+            "allergen": {
+              "id": "gluten",
+              "tgkCode": 1,
+              "nameTr": "Gluten içeren tahıllar",
+              "shortNameTr": "Gluten",
+              "descriptionTr": "Buğday, çavdar, arpa, yulaf ve türevleri",
+              "iconName": "Wheat"
+            },
+            "certaintyType": "standard",
+            "triggerIngredientsTr": ["Buğday unu"],
+            "fromDishNamesTr": ["Mercimek Çorbası"],
+            "contributions": [
+              {
+                "dishId": "mercimek_corbasi",
+                "dishNameTr": "Mercimek Çorbası",
+                "certaintyType": "standard",
+                "triggerIngredientsTr": ["Buğday unu"]
+              }
+            ]
+          }
+        ],
+        "requiresStaffConsultation": false
+      }
     },
     {
       "regionId": "reg_2",
-      "bbox": {
-        "x": 0.52,
-        "y": 0.06,
-        "width": 0.43,
-        "height": 0.42
-      },
-      "detectionConfidence": 0.92,
-      "categoryPredictions": [
-        {
-          "categoryId": "ana_yemek",
-          "confidence": 0.95
-        },
-        {
-          "categoryId": "yardimci_yemek",
-          "confidence": 0.03
-        }
-      ],
-      "dishPredictions": [
-        {
-          "dishId": "etli_nohut",
-          "confidence": 0.94
-        },
-        {
-          "dishId": "kuru_fasulye",
-          "confidence": 0.035
-        },
-        {
-          "dishId": "tavuk_sote",
-          "confidence": 0.015
-        }
-      ]
-    },
-    {
-      "regionId": "reg_3",
-      "bbox": {
-        "x": 0.05,
-        "y": 0.54,
-        "width": 0.43,
-        "height": 0.4
-      },
-      "detectionConfidence": 0.95,
-      "categoryPredictions": [
-        {
-          "categoryId": "yardimci_yemek",
-          "confidence": 0.98
-        },
-        {
-          "categoryId": "ana_yemek",
-          "confidence": 0.01
-        }
-      ],
-      "dishPredictions": [
-        {
-          "dishId": "bulgur_pilavi",
-          "confidence": 0.97
-        },
-        {
-          "dishId": "pirinc_pilavi",
-          "confidence": 0.015
-        },
-        {
-          "dishId": "sehriyeli_pilav",
-          "confidence": 0.01
-        }
-      ]
-    },
-    {
-      "regionId": "reg_4",
-      "bbox": {
-        "x": 0.56,
-        "y": 0.56,
-        "width": 0.34,
-        "height": 0.34
-      },
-      "detectionConfidence": 0.96,
-      "categoryPredictions": [
-        {
-          "categoryId": "tatli",
-          "confidence": 0.99
-        },
-        {
-          "categoryId": "yan_urun",
-          "confidence": 0.005
-        }
-      ],
-      "dishPredictions": [
-        {
-          "dishId": "sutlac",
-          "confidence": 0.98
-        },
-        {
-          "dishId": "kazandibi",
-          "confidence": 0.012
-        },
-        {
-          "dishId": "baklava",
-          "confidence": 0.004
-        }
-      ]
-    },
-    {
-      "regionId": "reg_5",
-      "bbox": {
-        "x": 0.46,
-        "y": 0.49,
-        "width": 0.06,
-        "height": 0.045
-      },
-      "detectionConfidence": 0.22,
-      "categoryPredictions": [
-        {
-          "categoryId": "yan_urun",
-          "confidence": 0.4
-        },
-        {
-          "categoryId": "tatli",
-          "confidence": 0.3
-        }
-      ],
-      "dishPredictions": [
-        {
-          "dishId": "baklava",
-          "confidence": 0.3
-        },
-        {
-          "dishId": "kazandibi",
-          "confidence": 0.25
-        },
-        {
-          "dishId": "sutlac",
-          "confidence": 0.2
-        }
-      ]
+      "bbox": { "x": 0.52, "y": 0.06, "width": 0.43, "height": 0.42 },
+      "detectionConfidence": 0.88,
+      "state": "UNKNOWN_WITH_CATEGORY",
+      "upperCategory": "ana_yemek",
+      "upperCategoryConfidence": 0.89,
+      "candidates": [],
+      "reasonCode": "DIGER_DOMINANT",
+      "reasonTr": "Diğer sınıfı baskın; yemek tanınamadı.",
+      "resolution": {
+        "state": "UNKNOWN_WITH_CATEGORY",
+        "upperCategory": "ana_yemek",
+        "allergens": [],
+        "requiresStaffConsultation": true
+      }
     }
   ]
 }

@@ -4,7 +4,6 @@ import { ink, surfaces } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { iconStrokeWidth, radii, spacing } from '../../theme/tokens';
 import { recipeBasedAllergensLabelTr, sourceVariantLabelTr } from '../../theme/brand';
-import { getDishById } from '../../data';
 import type { AnalyzedRegion } from '../../types/analysis';
 import { CategoryEyebrow } from '../common/CategoryEyebrow';
 import { ConfidenceMetric } from '../common/ConfidenceMetric';
@@ -17,13 +16,10 @@ import { RecipeSourcesAccordion } from './RecipeSourcesAccordion';
 export function ConfidentDishPanel({ region }: { region: AnalyzedRegion }) {
   const res = region.resolution;
   if (res.state !== 'CONFIDENT') return null;
-  const dishRecord = getDishById(res.dish.dishId);
   const standard = res.allergens.filter((a) => a.certaintyType === 'standard');
   const variant = res.allergens.filter((a) => a.certaintyType === 'source_variant');
-  const similar = (dishRecord?.visuallySimilarDishIds ?? [])
-    .map((id) => getDishById(id)?.nameTr)
-    .filter((n): n is string => Boolean(n));
-  const summary = res.dish.sourceDiscrepancySummaryTr ?? dishRecord?.sourceDiscrepancySummaryTr;
+  const similar = res.dish.visuallySimilarDishNamesTr ?? [];
+  const summary = res.dish.sourceDiscrepancySummaryTr;
 
   return (
     <View style={styles.root}>
@@ -67,15 +63,17 @@ export function ConfidentDishPanel({ region }: { region: AnalyzedRegion }) {
         </View>
       ) : null}
 
-      <View style={styles.section}>
-        <SectionHeader title="İçindekiler" />
-        <IngredientList dishId={res.dish.dishId} />
-        {similar.length > 0 ? (
-          <Text style={styles.similar}>{`Görsel olarak benzer: ${similar.join(', ')}`}</Text>
-        ) : null}
-      </View>
+      {res.dish.ingredients.length > 0 || similar.length > 0 ? (
+        <View style={styles.section}>
+          <SectionHeader title="İçindekiler" />
+          <IngredientList ingredients={res.dish.ingredients} allergens={res.allergens} />
+          {similar.length > 0 ? (
+            <Text style={styles.similar}>{`Görsel olarak benzer: ${similar.join(', ')}`}</Text>
+          ) : null}
+        </View>
+      ) : null}
 
-      {dishRecord ? <RecipeSourcesAccordion sources={dishRecord.sources} /> : null}
+      {res.dish.sources.length > 0 ? <RecipeSourcesAccordion sources={res.dish.sources} /> : null}
     </View>
   );
 }

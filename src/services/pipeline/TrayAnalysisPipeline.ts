@@ -1,21 +1,11 @@
 /**
- * Uçtan uca analiz hattı. Expo bağımlılıkları DI ile (PipelineDeps) verilir; Jest'te test edilebilir.
+ * İnce istemci (thin-client) analiz hattı:
+ * Görüntüyü hazırlar -> Backend REST API'ye gönderir -> Bölgeleri sıralar ve kırpılmış önizleme üretir.
+ * Tüm model çıkarımı, karar eşikleri ve reçete–alerjen veritabanı işlemleri sunucuda yapılır.
  */
 import type { AnalysisProgress, AnalysisStepId, AnalyzedRegion, TrayAnalysisResult } from '../../types/analysis';
-import type { RegionAllergenResolution } from '../../types/database';
-import type { EvaluatedRegion, ThresholdConfig } from '../../types/decision';
-import type { InferenceEngine, MockScenarioId, NormalizedBoundingBox } from '../../types/inference';
-import { evaluateTray } from '../decision/DecisionPolicyEngine';
+import type { BackendAnalyzedRegion, NormalizedBoundingBox, TrayBackendClient } from '../../types/inference';
 import { InferenceError } from '../inference/errors';
-import {
-  buildTrayAllergenSummary,
-  reconcileWithDatabase,
-  resolveRegionAllergens,
-} from '../allergen/AllergenResolverService';
-
-/** Fotoğrafsız mock demo için sanal görsel (UI bunu SVG tepsi çizimiyle gösterir). */
-export const DEMO_TRAY_IMAGE_URI = 'tepsi-demo://tray';
-export const DEMO_TRAY_DIMENSIONS = { width: 1280, height: 960 } as const;
 
 export interface PipelineDeps {
   preprocessImage(uri: string): Promise<{ uri: string; width: number; height: number }>;
@@ -24,9 +14,7 @@ export interface PipelineDeps {
 
 export const ANALYSIS_STEPS: readonly { step: AnalysisStepId; labelTr: string }[] = [
   { step: 'preprocess', labelTr: 'Görüntü hazırlanıyor...' },
-  { step: 'segment', labelTr: 'Tepsideki yemek bölgeleri ayrıştırılıyor...' },
-  { step: 'classify', labelTr: 'Üst kategori ve yemek sınıfları belirleniyor...' },
-  { step: 'resolve', labelTr: 'Reçete veritabanı ve TGK alerjenleri eşleştiriliyor...' },
+  { step: 'analyze', labelTr: 'Sunucu tepsiyi ve reçeteleri analiz ediyor...' },
   { step: 'crop', labelTr: 'Yemek önizlemeleri hazırlanıyor...' },
 ];
 
@@ -34,9 +22,7 @@ export interface RunTrayAnalysisParams {
   imageUri: string;
   imageWidth: number;
   imageHeight: number;
-  engine: InferenceEngine;
-  thresholds: ThresholdConfig;
-  scenarioId?: MockScenarioId;
+  client: TrayBackendClient;
   signal?: AbortSignal;
   onProgress?: (p: AnalysisProgress) => void;
   deps: PipelineDeps;
@@ -71,39 +57,22 @@ function orderRegions<T extends { bbox: NormalizedBoundingBox }>(regions: T[]): 
 }
 
 /**
- * Çalışma zamanı tutarlılık denetimi: AnalyzedRegion.state === resolution.state olmalı ve
- * UNKNOWN* çözümlerinde alerjen bulunmamalıdır. Uyumsuzlukta bölge UNKNOWN* çözümüne düşürülür;
- * asla alerjen üretilmez.
+ * İstemci tarafı son güvenlik koruması: UNKNOWN* durumlarında alerjen sızıntısını engeller.
  */
-function resolveConsistently(region: EvaluatedRegion): AnalyzedRegionCore {
-  const resolution = resolveRegionAllergens(region);
-  const unknownLeak =
-    (resolution.state === 'UNKNOWN' || resolution.state === 'UNKNOWN_WITH_CATEGORY') &&
-    resolution.allergens.length > 0;
-  if (resolution.state === region.state && !unknownLeak) return { region, resolution };
-
-  const downgraded: EvaluatedRegion = {
-    ...region,
-    state: region.upperCategory ? 'UNKNOWN_WITH_CATEGORY' : 'UNKNOWN',
-    candidates: [],
-    reasonCode: 'CONSISTENCY_GUARD',
-    reasonTr:
-      'Reçete çözümlemesi bölge kararıyla tutarsız çıktı; güvenlik gereği tahmin yürütülmedi ve alerjen üretilmedi.',
-  };
-  return {
-    region: downgraded,
-    resolution: {
-      state: downgraded.state as 'UNKNOWN' | 'UNKNOWN_WITH_CATEGORY',
-      upperCategory: downgraded.upperCategory,
-      allergens: [],
-      requiresStaffConsultation: true,
-    },
-  };
-}
-
-interface AnalyzedRegionCore {
-  region: EvaluatedRegion;
-  resolution: RegionAllergenResolution;
+function guardRegion(region: BackendAnalyzedRegion, displayIndex: number): AnalyzedRegion {
+  if (region.state === 'UNKNOWN' || region.state === 'UNKNOWN_WITH_CATEGORY') {
+    return {
+      ...region,
+      displayIndex,
+      resolution: {
+        state: region.state,
+        upperCategory: region.upperCategory,
+        allergens: [],
+        requiresStaffConsultation: true,
+      },
+    };
+  }
+  return { ...region, displayIndex };
 }
 
 function makeId(): string {
@@ -111,7 +80,7 @@ function makeId(): string {
 }
 
 export async function runTrayAnalysis(params: RunTrayAnalysisParams): Promise<TrayAnalysisResult> {
-  const { engine, thresholds, signal, onProgress, deps } = params;
+  const { client, signal, onProgress, deps } = params;
   const total = ANALYSIS_STEPS.length;
   const report = (step: AnalysisStepId): void => {
     const idx = ANALYSIS_STEPS.findIndex((s) => s.step === step);
@@ -122,15 +91,11 @@ export async function runTrayAnalysis(params: RunTrayAnalysisParams): Promise<Tr
 
   throwIfAborted(signal);
   report('preprocess');
-  let image = { uri: params.imageUri, width: params.imageWidth, height: params.imageHeight };
-  const isDemo = params.imageUri === DEMO_TRAY_IMAGE_URI;
-  if (!isDemo) {
-    image = await deps.preprocessImage(params.imageUri);
-  }
+  const image = await deps.preprocessImage(params.imageUri);
   throwIfAborted(signal);
 
-  report('segment');
-  const raw = await engine.analyzeTray({
+  report('analyze');
+  const response = await client.analyzeTray({
     imageUri: image.uri,
     imageWidth: image.width,
     imageHeight: image.height,
@@ -138,31 +103,18 @@ export async function runTrayAnalysis(params: RunTrayAnalysisParams): Promise<Tr
   });
   throwIfAborted(signal);
 
-  report('classify');
-  const evaluation = evaluateTray(raw, thresholds);
-  const reconciled: EvaluatedRegion[] = evaluation.regions.map(reconcileWithDatabase);
-  throwIfAborted(signal);
-
-  report('resolve');
-  const ordered = orderRegions(reconciled);
-  const regions: AnalyzedRegion[] = ordered.map((r, i) => {
-    const { region, resolution } = resolveConsistently(r);
-    return { ...region, displayIndex: i + 1, resolution };
-  });
-  const trayAllergenSummary = buildTrayAllergenSummary(regions.map((r) => r.resolution));
-  throwIfAborted(signal);
+  const ordered = orderRegions(response.regions);
+  const regions: AnalyzedRegion[] = ordered.map((r, i) => guardRegion(r, i + 1));
 
   report('crop');
-  if (!isDemo) {
-    const settled = await Promise.allSettled(
-      regions.map((r) => deps.cropThumbnail(image.uri, image.width, image.height, r.bbox)),
-    );
-    settled.forEach((s, i) => {
-      const region = regions[i];
-      if (region && s.status === 'fulfilled') region.thumbnailUri = s.value;
-    });
-    throwIfAborted(signal);
-  }
+  const settled = await Promise.allSettled(
+    regions.map((r) => deps.cropThumbnail(image.uri, image.width, image.height, r.bbox)),
+  );
+  settled.forEach((s, i) => {
+    const region = regions[i];
+    if (region && s.status === 'fulfilled') region.thumbnailUri = s.value;
+  });
+  throwIfAborted(signal);
 
   const result: TrayAnalysisResult = {
     id: makeId(),
@@ -170,15 +122,13 @@ export async function runTrayAnalysis(params: RunTrayAnalysisParams): Promise<Tr
     imageUri: image.uri,
     imageWidth: image.width,
     imageHeight: image.height,
-    engineId: engine.id,
-    modelName: raw.modelName,
-    modelVersion: raw.modelVersion,
-    inferenceTimeMs: raw.inferenceTimeMs,
-    thresholds: { ...thresholds },
+    modelName: response.modelName,
+    modelVersion: response.modelVersion,
+    inferenceTimeMs: response.inferenceTimeMs,
+    ...(response.thresholds ? { thresholds: response.thresholds } : {}),
     regions,
-    discardedRegionCount: evaluation.discardedRegionIds.length,
-    trayAllergenSummary,
+    discardedRegionCount: response.discardedRegionCount,
+    trayAllergenSummary: response.trayAllergenSummary,
   };
-  if (params.scenarioId) result.scenarioId = params.scenarioId;
   return result;
 }

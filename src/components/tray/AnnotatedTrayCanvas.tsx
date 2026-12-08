@@ -6,10 +6,8 @@ import { Eye, EyeOff } from 'lucide-react-native';
 import { categoryColors, decisionColors, ink, surfaces } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { motion, radii, spacing, touchTarget } from '../../theme/tokens';
-import { DEMO_TRAY_IMAGE_URI } from '../../services/pipeline/TrayAnalysisPipeline';
 import type { AnalyzedRegion } from '../../types/analysis';
 import { IconButton } from '../common/IconButton';
-import { DemoTrayArtwork } from './DemoTrayArtwork';
 import { getCanvasLabel, getRegionA11yLabel } from './regionPresentation';
 
 interface AnnotatedTrayCanvasProps {
@@ -140,7 +138,6 @@ export function AnnotatedTrayCanvas({
   const [canvasW, setCanvasW] = useState(0);
   const [showBoxes, setShowBoxes] = useState(true);
   const canvasH = canvasW > 0 ? (canvasW * imageHeight) / imageWidth : 0;
-  const isDemo = imageUri === DEMO_TRAY_IMAGE_URI;
 
   const onLayout = (e: LayoutChangeEvent) => {
     const w = Math.round(e.nativeEvent.layout.width);
@@ -160,11 +157,7 @@ export function AnnotatedTrayCanvas({
         onLayout={onLayout}
         accessibilityLabel="Tepsi görseli ve bölge kutuları"
       >
-        {isDemo ? (
-          canvasW > 0 ? <DemoTrayArtwork width={canvasW} /> : null
-        ) : (
-          <Image source={{ uri: imageUri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
-        )}
+        <Image source={{ uri: imageUri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
 
         {showBoxes && canvasW > 0
           ? hitOrder.map((r) => (
@@ -212,7 +205,6 @@ export function AnnotatedTrayCanvas({
           accessibilityLabel={showBoxes ? 'Kutuları gizle' : 'Kutuları göster'}
         />
       </View>
-      {isDemo ? <Text style={styles.caption}>Demo tepsi çizimi — gerçek fotoğraf değildir</Text> : null}
     </View>
   );
 }

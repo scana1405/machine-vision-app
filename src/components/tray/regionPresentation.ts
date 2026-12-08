@@ -1,4 +1,4 @@
-import { getCategoryById } from '../../data';
+import { UPPER_CATEGORY_LABELS_TR } from '../../types/taxonomy';
 import type { AnalyzedRegion } from '../../types/analysis';
 
 /** Bölgenin kullanıcıya görünen yemek adı (kart ve a11y için). */
@@ -10,7 +10,7 @@ export function getRegionTitle(region: AnalyzedRegion): string {
 }
 
 function categoryName(region: AnalyzedRegion): string | undefined {
-  return region.upperCategory ? getCategoryById(region.upperCategory)?.nameTr : undefined;
+  return region.upperCategory ? UPPER_CATEGORY_LABELS_TR[region.upperCategory]?.nameTr : undefined;
 }
 
 function pct(v: number): number {
@@ -55,7 +55,7 @@ export function isUnknownRegion(region: AnalyzedRegion): boolean {
   return region.state === 'UNKNOWN' || region.state === 'UNKNOWN_WITH_CATEGORY';
 }
 
-/** Kart üzerindeki alerjen sayısı (yalnızca çözümleyici çıktısından). null: alerjen üretilmedi. */
+/** Kart üzerindeki alerjen sayısı. null: alerjen üretilmedi. */
 export function getAllergenCount(region: AnalyzedRegion): number | null {
   const res = region.resolution;
   if (res.state === 'CONFIDENT') return res.allergens.length;

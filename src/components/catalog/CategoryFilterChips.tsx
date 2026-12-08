@@ -3,22 +3,24 @@ import * as Haptics from 'expo-haptics';
 import { brand, categoryColors, ink, surfaces } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { hairline, radii, screenPaddingX, spacing, touchTarget } from '../../theme/tokens';
-import { categories } from '../../data';
-import type { UpperCategoryId } from '../../types/taxonomy';
+import { UPPER_CATEGORY_IDS, UPPER_CATEGORY_LABELS_TR } from '../../types/taxonomy';
+import type { CategoryMeta, UpperCategoryId } from '../../types/taxonomy';
 
 export type CategoryFilter = 'all' | UpperCategoryId;
 
 interface CategoryFilterChipsProps {
   value: CategoryFilter;
   onChange: (value: CategoryFilter) => void;
+  categories?: readonly CategoryMeta[];
 }
 
-/** Kategori filtre çipleri: Tümü + categories.json sırası. */
-export function CategoryFilterChips({ value, onChange }: CategoryFilterChipsProps) {
-  const options: { id: CategoryFilter; label: string }[] = [
-    { id: 'all', label: 'Tümü' },
-    ...categories.map((c) => ({ id: c.id as CategoryFilter, label: c.nameTr })),
-  ];
+/** Kategori filtre çipleri: Tümü + sunucudan gelen (veya sabit 5) üst kategori. */
+export function CategoryFilterChips({ value, onChange, categories }: CategoryFilterChipsProps) {
+  const catOptions: { id: CategoryFilter; label: string }[] =
+    categories && categories.length > 0
+      ? categories.map((c) => ({ id: c.id as CategoryFilter, label: c.nameTr }))
+      : UPPER_CATEGORY_IDS.map((id) => ({ id, label: UPPER_CATEGORY_LABELS_TR[id].nameTr }));
+  const options: { id: CategoryFilter; label: string }[] = [{ id: 'all', label: 'Tümü' }, ...catOptions];
   return (
     <ScrollView
       horizontal

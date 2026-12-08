@@ -1,4 +1,4 @@
-/** Hiyerarşik taksonomi: sabit 5 üst kategori (ARCHITECTURE_CONTRACT.md §3). */
+/** Hiyerarşik taksonomi: sabit 5 üst kategori. */
 
 /** Üst kategori kanonik kimliği. */
 export type UpperCategoryId =
@@ -17,18 +17,24 @@ export const UPPER_CATEGORY_IDS: readonly UpperCategoryId[] = [
   'yan_urun',
 ] as const;
 
-/** Seed alt sınıfları dışındaki yemekler için özel sınıf kimliği. */
-export const DIGER_DISH_ID = 'diger' as const;
-
-/** categories.json satırı: üst kategori üst verisi. */
+/** Üst kategori üst verisi (sunucudan veya UI etiket fallback'inden). */
 export interface CategoryMeta {
   id: UpperCategoryId;
   /** Türkçe etiket (örn. "Çorba"). */
   nameTr: string;
-  /** Büyük harfli kaş metni kaynağı (örn. "Çorba"). */
+  /** Büyük harfli kaş metni (örn. "ÇORBA"). */
   eyebrowTr: string;
   /** Kısa Türkçe açıklama. */
-  descriptionTr: string;
+  descriptionTr?: string;
   /** Listelerde görüntüleme sırası. */
-  sortOrder: number;
+  sortOrder?: number;
 }
+
+/** 5 sabit üst kategori için yalnızca UI etiket fallback haritası (veritabanı değildir). */
+export const UPPER_CATEGORY_LABELS_TR: Record<UpperCategoryId, { nameTr: string; eyebrowTr: string }> = {
+  corba: { nameTr: 'Çorba', eyebrowTr: 'ÇORBA' },
+  ana_yemek: { nameTr: 'Ana Yemek', eyebrowTr: 'ANA YEMEK' },
+  yardimci_yemek: { nameTr: 'Yardımcı Yemek', eyebrowTr: 'YARDIMCI YEMEK' },
+  tatli: { nameTr: 'Tatlı', eyebrowTr: 'TATLI' },
+  yan_urun: { nameTr: 'Yan Ürün', eyebrowTr: 'YAN ÜRÜN' },
+};

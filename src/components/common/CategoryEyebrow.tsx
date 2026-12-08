@@ -1,7 +1,7 @@
 import { StyleSheet, Text } from 'react-native';
 import { categoryColors, ink } from '../../theme/colors';
 import { typography } from '../../theme/typography';
-import { getCategoryById } from '../../data';
+import { UPPER_CATEGORY_LABELS_TR } from '../../types/taxonomy';
 import type { UpperCategoryId } from '../../types/taxonomy';
 
 interface CategoryEyebrowProps {
@@ -9,9 +9,9 @@ interface CategoryEyebrowProps {
   fallbackTr?: string;
 }
 
-/** Üst kategori kaşı (ÇORBA, TATLI...). Büyük harf metni categories.json'dan gelir. */
+/** Üst kategori kaşı (ÇORBA, TATLI...). */
 export function CategoryEyebrow({ categoryId, fallbackTr = 'KATEGORİ BELİRSİZ' }: CategoryEyebrowProps) {
-  const meta = categoryId ? getCategoryById(categoryId) : undefined;
+  const meta = categoryId ? UPPER_CATEGORY_LABELS_TR[categoryId] : undefined;
   if (categoryId && meta) {
     return (
       <Text style={[styles.text, { color: categoryColors[categoryId].text }]} numberOfLines={1}>

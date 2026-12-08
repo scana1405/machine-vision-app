@@ -1,30 +1,33 @@
+import type { BackendCatalogResponse } from '../../types/database';
 import type {
+  BackendTrayAnalysisResponse,
   HealthCheckResult,
-  InferenceEngine,
   InferenceRequest,
   ModelInfoResponse,
-  RawTrayInferenceResponse,
+  TrayBackendClient,
 } from '../../types/inference';
 import { InferenceError, isInferenceError } from './errors';
 import {
   apiErrorResponseSchema,
+  parseBackendCatalogResponse,
+  parseBackendTrayAnalysisResponse,
   parseHealthResponse,
   parseModelInfoResponse,
-  parseRawTrayInferenceResponse,
 } from './schemas';
 
 export interface RestApiAdapterOptions {
   baseUrl: string;
-  /** analyze-tray zaman aşımı (ms). Varsayılan 15000. */
+  /** analyze-tray zaman aşımı (ms). Varsayılan 30000. */
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
 }
 
-const SUPPORTED_SCHEMA_VERSION = '1.0.0';
+export const SUPPORTED_SCHEMA_VERSIONS = new Set(['1.0.0', '2.0.0']);
 const HEALTH_TIMEOUT_MS = 5000;
+const CATALOG_TIMEOUT_MS = 10000;
 
 const NETWORK_MESSAGE_TR =
-  'Model sunucusuna ulaşılamadı. Telefon ve sunucunun aynı ağda olduğundan ve adresin doğru olduğundan emin olun.';
+  'Sunucuya ulaşılamadı. Telefon ve sunucunun aynı ağda olduğundan ve Ayarlar ekranındaki adresin doğru olduğundan emin olun.';
 
 interface JsonResult {
   status: number;
@@ -39,33 +42,59 @@ interface RnFilePart {
   type: string;
 }
 
-export class RestApiInferenceAdapter implements InferenceEngine {
-  readonly id = 'rest_api' as const;
-  readonly displayNameTr = 'REST API';
+function normalizeFileUri(uri: string): string {
+  return uri.startsWith('/') ? `file://${uri}` : uri;
+}
+
+function parseResponseText(status: number, ok: boolean, text: string): JsonResult {
+  let json: unknown = null;
+  if (text.length > 0) {
+    try {
+      json = JSON.parse(text);
+    } catch (error) {
+      if (ok) {
+        throw new InferenceError('INVALID_JSON', 'Sunucudan geçerli bir JSON yanıtı alınamadı.', {
+          cause: error,
+          httpStatus: status,
+        });
+      }
+    }
+  } else if (ok) {
+    throw new InferenceError('INVALID_JSON', 'Sunucudan boş yanıt alındı.', { httpStatus: status });
+  }
+  return { status, ok, json };
+}
+
+export class RestApiInferenceAdapter implements TrayBackendClient {
   private readonly baseUrl: string;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof fetch;
+  private readonly hasCustomFetch: boolean;
 
-  constructor({ baseUrl, timeoutMs = 15000, fetchImpl }: RestApiAdapterOptions) {
+  constructor({ baseUrl, timeoutMs = 30000, fetchImpl }: RestApiAdapterOptions) {
     this.baseUrl = baseUrl.trim().replace(/\/+$/, '');
     this.timeoutMs = timeoutMs;
+    this.hasCustomFetch = Boolean(fetchImpl);
     this.fetchImpl = fetchImpl ?? ((input, init) => globalThis.fetch(input, init));
   }
 
-  async analyzeTray(request: InferenceRequest): Promise<RawTrayInferenceResponse> {
+  async analyzeTray(request: InferenceRequest): Promise<BackendTrayAnalysisResponse> {
     const form = new FormData();
-    const part: RnFilePart = { uri: request.imageUri, name: 'tray.jpg', type: 'image/jpeg' };
+    const part: RnFilePart = {
+      uri: normalizeFileUri(request.imageUri),
+      name: 'tray.jpg',
+      type: 'image/jpeg',
+    };
     form.append('image', part as unknown as Blob);
-    form.append('include_debug', 'false');
 
-    const result = await this.requestJson(
-      `${this.baseUrl}/v1/analyze-tray`,
-      { method: 'POST', body: form },
-      this.timeoutMs,
-      request.signal,
-    );
+    const url = `${this.baseUrl}/v1/analyze-tray`;
+    const result =
+      !this.hasCustomFetch && typeof XMLHttpRequest !== 'undefined'
+        ? await this.uploadWithXhr(url, form, this.timeoutMs, request.signal)
+        : await this.requestJson(url, { method: 'POST', body: form }, this.timeoutMs, request.signal);
+
     if (!result.ok) throw this.toHttpError(result);
-    return parseRawTrayInferenceResponse(result.json);
+    return parseBackendTrayAnalysisResponse(result.json);
   }
 
   async checkHealth(): Promise<HealthCheckResult> {
@@ -86,15 +115,15 @@ export class RestApiInferenceAdapter implements InferenceEngine {
       if (!health.modelLoaded) {
         return { ok: false, detailTr: 'Sunucu çalışıyor ancak model henüz belleğe yüklenmemiş.' };
       }
-      if (health.schemaVersion !== SUPPORTED_SCHEMA_VERSION) {
+      if (!SUPPORTED_SCHEMA_VERSIONS.has(health.schemaVersion)) {
         return {
           ok: false,
-          detailTr: `Sunucu sözleşme sürümü (${health.schemaVersion}) uygulamayla uyumsuz; beklenen ${SUPPORTED_SCHEMA_VERSION}.`,
+          detailTr: `Sunucu sözleşme sürümü (${health.schemaVersion}) uygulamayla uyumsuz; beklenen 1.0.0 veya 2.0.0.`,
         };
       }
       return {
         ok: true,
-        detailTr: 'Bağlantı başarılı. Model hazır.',
+        detailTr: 'Bağlantı başarılı. Sunucu ve model hazır.',
         modelInfo: `${health.modelName} v${health.modelVersion}`,
       };
     } catch (error) {
@@ -113,6 +142,17 @@ export class RestApiInferenceAdapter implements InferenceEngine {
     return parseModelInfoResponse(result.json);
   }
 
+  async getCatalog(signal?: AbortSignal): Promise<BackendCatalogResponse> {
+    const result = await this.requestJson(
+      `${this.baseUrl}/v1/dishes`,
+      { method: 'GET' },
+      Math.min(CATALOG_TIMEOUT_MS, this.timeoutMs),
+      signal,
+    );
+    if (!result.ok) throw this.toHttpError(result);
+    return parseBackendCatalogResponse(result.json);
+  }
+
   private toHttpError(result: JsonResult): InferenceError {
     const parsed = apiErrorResponseSchema.safeParse(result.json);
     if (parsed.success) {
@@ -123,6 +163,89 @@ export class RestApiInferenceAdapter implements InferenceEngine {
     });
   }
 
+  /** React Native Android'de multipart FormData yüklemesi için doğrudan XMLHttpRequest kullanır. */
+  private uploadWithXhr(
+    url: string,
+    form: FormData,
+    timeoutMs: number,
+    external?: AbortSignal,
+  ): Promise<JsonResult> {
+    if (external?.aborted) {
+      return Promise.reject(new InferenceError('ABORTED', 'Analiz iptal edildi.'));
+    }
+    return new Promise<JsonResult>((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      let settled = false;
+
+      const finish = (fn: () => void): void => {
+        if (settled) return;
+        settled = true;
+        external?.removeEventListener('abort', onAbort);
+        fn();
+      };
+
+      const onAbort = (): void => {
+        try {
+          xhr.abort();
+        } catch {
+          // yoksay
+        }
+        finish(() => reject(new InferenceError('ABORTED', 'Analiz iptal edildi.')));
+      };
+
+      external?.addEventListener('abort', onAbort, { once: true });
+
+      xhr.open('POST', url);
+      xhr.timeout = timeoutMs;
+      xhr.setRequestHeader('Accept', 'application/json');
+
+      xhr.onload = () => {
+        finish(() => {
+          const status = xhr.status;
+          const ok = status >= 200 && status < 300;
+          try {
+            resolve(parseResponseText(status, ok, xhr.responseText ?? ''));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      };
+
+      xhr.ontimeout = () => {
+        finish(() =>
+          reject(
+            new InferenceError(
+              'TIMEOUT',
+              `Sunucu ${Math.round(timeoutMs / 1000)} saniye içinde yanıt vermedi. Bağlantınızı kontrol edip tekrar deneyin.`,
+            ),
+          ),
+        );
+      };
+
+      xhr.onerror = () => {
+        finish(() =>
+          reject(
+            new InferenceError(
+              'NETWORK',
+              `${NETWORK_MESSAGE_TR} (XHR durum: ${xhr.status}, hazır: ${xhr.readyState})`,
+            ),
+          ),
+        );
+      };
+
+      xhr.onabort = () => {
+        finish(() => reject(new InferenceError('ABORTED', 'Analiz iptal edildi.')));
+      };
+
+      try {
+        xhr.send(form as unknown as Document);
+      } catch (error) {
+        const msg = error instanceof Error ? error.message : String(error);
+        finish(() => reject(new InferenceError('NETWORK', `${NETWORK_MESSAGE_TR} (${msg})`, { cause: error })));
+      }
+    });
+  }
+
   /** fetch + gövde okuma; zaman aşımı, iptal ve ağ hatalarını InferenceError'a çevirir. */
   private async requestJson(
     url: string,
@@ -130,7 +253,7 @@ export class RestApiInferenceAdapter implements InferenceEngine {
     timeoutMs: number,
     external?: AbortSignal,
   ): Promise<JsonResult> {
-    if (external?.aborted) throw new InferenceError('ABORTED', 'Analiz iptal edildi.');
+    if (external?.aborted) throw new InferenceError('ABORTED', 'İstek iptal edildi.');
 
     const controller = new AbortController();
     let timedOut = false;
@@ -142,7 +265,7 @@ export class RestApiInferenceAdapter implements InferenceEngine {
     external?.addEventListener('abort', onExternalAbort, { once: true });
 
     const classify = (error: unknown): InferenceError => {
-      if (external?.aborted) return new InferenceError('ABORTED', 'Analiz iptal edildi.', { cause: error });
+      if (external?.aborted) return new InferenceError('ABORTED', 'İstek iptal edildi.', { cause: error });
       if (timedOut) {
         return new InferenceError(
           'TIMEOUT',
@@ -150,7 +273,8 @@ export class RestApiInferenceAdapter implements InferenceEngine {
           { cause: error },
         );
       }
-      return new InferenceError('NETWORK', NETWORK_MESSAGE_TR, { cause: error });
+      const detail = error instanceof Error && error.message ? ` (${error.message})` : '';
+      return new InferenceError('NETWORK', `${NETWORK_MESSAGE_TR}${detail}`, { cause: error });
     };
 
     try {
@@ -168,22 +292,7 @@ export class RestApiInferenceAdapter implements InferenceEngine {
         throw classify(error);
       }
 
-      let json: unknown = null;
-      if (text.length > 0) {
-        try {
-          json = JSON.parse(text);
-        } catch (error) {
-          if (response.ok) {
-            throw new InferenceError('INVALID_JSON', 'Sunucudan geçerli bir JSON yanıtı alınamadı.', {
-              cause: error,
-              httpStatus: response.status,
-            });
-          }
-        }
-      } else if (response.ok) {
-        throw new InferenceError('INVALID_JSON', 'Sunucudan boş yanıt alındı.', { httpStatus: response.status });
-      }
-      return { status: response.status, ok: response.ok, json };
+      return parseResponseText(response.status, response.ok, text);
     } finally {
       clearTimeout(timer);
       external?.removeEventListener('abort', onExternalAbort);

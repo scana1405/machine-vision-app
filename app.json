@@ -9,7 +9,12 @@
     "backgroundColor": "#F6F2EA",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "tr.edu.izu.tepsi"
+      "bundleIdentifier": "tr.edu.izu.tepsi",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "package": "tr.edu.izu.tepsi",
@@ -19,6 +24,7 @@
       "bundler": "metro"
     },
     "plugins": [
+      "./plugins/withCleartextTraffic",
       "expo-router",
       "expo-font",
       "expo-splash-screen",

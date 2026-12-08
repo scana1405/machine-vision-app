@@ -4,7 +4,6 @@ import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import { allergenSeverityColors, ink, surfaces } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { cardPadding, hairline, iconStrokeWidth, radii, spacing, touchTarget } from '../../theme/tokens';
-import { getAllergenById } from '../../data';
 import { getAllergenIcon } from '../detail/allergenIcons';
 import type { TgkGroupEntry } from './catalogData';
 
@@ -12,11 +11,10 @@ interface TgkGroupCardProps {
   entry: TgkGroupEntry;
 }
 
-/** TGK Ek-1 alerjen grubu kartı: numara, ikon, açıklama, eşlenen malzemeler ve gerekçe notları. */
+/** TGK Ek-1 alerjen grubu kartı (sunucudan gelen veriyi gösterir). */
 export function TgkGroupCard({ entry }: TgkGroupCardProps) {
-  const group = getAllergenById(entry.allergenId);
+  const { group } = entry;
   const [notesOpen, setNotesOpen] = useState(false);
-  if (!group) return null;
   const Icon = getAllergenIcon(group.iconName);
   const Chevron = notesOpen ? ChevronUp : ChevronDown;
   const neutral = allergenSeverityColors.none_listed;

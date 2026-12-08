@@ -1,14 +1,14 @@
 import { z } from 'zod';
+import type { BackendCatalogResponse, CatalogDishItem, CatalogTgkGroupItem } from '../../types/database';
 import type {
   ApiErrorResponse,
+  BackendTrayAnalysisResponse,
   HealthResponse,
   ModelInfoResponse,
-  RawTrayInferenceResponse,
 } from '../../types/inference';
 import { InferenceError } from './errors';
 
 const EPS = 1e-6;
-
 const score = z.number().min(0).max(1);
 
 const bboxSchema = z
@@ -29,93 +29,187 @@ const bboxSchema = z
 
 const categoryIdSchema = z.enum(['corba', 'ana_yemek', 'yardimci_yemek', 'tatli', 'yan_urun']);
 
-const categoryPredictionSchema = z.object({
-  categoryId: categoryIdSchema,
-  confidence: score,
+const allergenIdSchema = z.enum([
+  'gluten',
+  'crustaceans',
+  'eggs',
+  'fish',
+  'peanuts',
+  'soybeans',
+  'milk',
+  'tree_nuts',
+  'celery',
+  'mustard',
+  'sesame',
+  'sulphites',
+  'lupin',
+  'molluscs',
+]);
+
+const allergenGroupSchema = z.object({
+  id: allergenIdSchema,
+  tgkCode: z.number().int().min(1).max(14),
+  nameTr: z.string().min(1),
+  shortNameTr: z.string().min(1),
+  descriptionTr: z.string(),
+  iconName: z.string().min(1),
 });
 
-const dishPredictionSchema = z.object({
+const resolvedDishIngredientSchema = z.object({
+  ingredientId: z.string().min(1),
+  nameTr: z.string().min(1),
+  isOptionalOrSourceVariant: z.boolean().default(false),
+  variantNoteTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+  hasAllergen: z.boolean().optional(),
+  allergenShortNamesTr: z.array(z.string()).optional(),
+});
+
+const recipeSourceSchema = z.object({
+  sourceName: z.string().min(1),
+  url: z.string().min(1),
+  accessedAt: z.string().min(1),
+  notableDifferencesTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+});
+
+const certaintySchema = z.enum(['standard', 'source_variant']);
+
+const allergenContributionSchema = z.object({
+  dishId: z.string().min(1),
+  dishNameTr: z.string().min(1),
+  certaintyType: certaintySchema,
+  triggerIngredientsTr: z.array(z.string()),
+  discrepancyNoteTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+});
+
+const resolvedAllergenWarningSchema = z.object({
+  allergen: allergenGroupSchema,
+  certaintyType: certaintySchema,
+  triggerIngredientsTr: z.array(z.string()),
+  fromDishNamesTr: z.array(z.string()),
+  discrepancyNoteTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+  contributions: z.array(allergenContributionSchema),
+});
+
+const resolvedDishReportSchema = z.object({
+  dishId: z.string().min(1),
+  dishNameTr: z.string().min(1),
+  categoryId: categoryIdSchema,
+  confidence: score,
+  shortDescriptionTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+  ingredients: z.array(resolvedDishIngredientSchema).default([]),
+  sources: z.array(recipeSourceSchema).default([]),
+  visuallySimilarDishNamesTr: z.array(z.string()).optional(),
+  allergens: z.array(resolvedAllergenWarningSchema),
+  hasSourceDiscrepancy: z.boolean(),
+  sourceDiscrepancySummaryTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+});
+
+const confidentResolutionSchema = z.object({
+  state: z.literal('CONFIDENT'),
+  dish: resolvedDishReportSchema,
+  allergens: z.array(resolvedAllergenWarningSchema),
+  requiresStaffConsultation: z.literal(false),
+});
+
+const ambiguousResolutionSchema = z.object({
+  state: z.literal('AMBIGUOUS'),
+  candidates: z.tuple([resolvedDishReportSchema, resolvedDishReportSchema]),
+  combinedAllergens: z.array(resolvedAllergenWarningSchema),
+  allergens: z.array(resolvedAllergenWarningSchema),
+  requiresStaffConsultation: z.literal(true),
+});
+
+const unknownResolutionSchema = z.object({
+  state: z.enum(['UNKNOWN_WITH_CATEGORY', 'UNKNOWN']),
+  upperCategory: categoryIdSchema.nullable(),
+  allergens: z.tuple([]),
+  requiresStaffConsultation: z.literal(true),
+});
+
+const regionResolutionSchema = z.discriminatedUnion('state', [
+  confidentResolutionSchema,
+  ambiguousResolutionSchema,
+  unknownResolutionSchema,
+]);
+
+const decisionStateSchema = z.enum(['CONFIDENT', 'AMBIGUOUS', 'UNKNOWN_WITH_CATEGORY', 'UNKNOWN']);
+
+const decisionReasonCodeSchema = z.enum([
+  'CONFIDENT_MATCH',
+  'AMBIGUOUS_NARROW_MARGIN',
+  'AMBIGUOUS_STRONG_SECOND',
+  'DIGER_DOMINANT',
+  'LOW_DISH_CONFIDENCE',
+  'LOW_CATEGORY_CONFIDENCE',
+  'CATEGORY_DISH_MISMATCH',
+  'DISH_NOT_IN_DATABASE',
+  'CONSISTENCY_GUARD',
+]);
+
+const dishCandidateSchema = z.object({
   dishId: z.string().min(1),
   confidence: score,
 });
 
-const ALLERGEN_KEY_PATTERN = /allergen|alerjen/i;
-
-/**
- * Ham JSON üzerinde, herhangi bir derinlikte anahtarı "allergen"/"alerjen" içeren alanları arar
- * (sözleşme §1.3). Bulunan her yol için yol dizgesi döner (sessiz silme yapılmaz).
- */
-function findAllergenKeyPaths(value: unknown, path: string, out: string[], depth = 0): void {
-  if (depth > 32 || typeof value !== 'object' || value === null) return;
-  if (Array.isArray(value)) {
-    value.forEach((item, i) => findAllergenKeyPaths(item, `${path}[${i}]`, out, depth + 1));
-    return;
-  }
-  for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
-    const childPath = path ? `${path}.${key}` : key;
-    if (ALLERGEN_KEY_PATTERN.test(key)) out.push(childPath);
-    findAllergenKeyPaths(child, childPath, out, depth + 1);
-  }
-}
-
-/** Ayrıştırmadan ÖNCE çalışır; alerjen alanı içeren yanıtı açık Türkçe mesajla reddeder. */
-const allergenFreeGuard = z.unknown().superRefine((value, ctx) => {
-  const paths: string[] = [];
-  findAllergenKeyPaths(value, '', paths);
-  for (const p of paths) {
-    ctx.addIssue({
-      code: 'custom',
-      message: `Model yanıtı alerjen alanı ("${p}") içeremez. Alerjenler yalnızca reçete veritabanından türetilir.`,
-    });
-  }
-});
-
-const regionSchema = z
+const backendRegionSchema = z
   .object({
     regionId: z.string().min(1),
     bbox: bboxSchema,
     detectionConfidence: score,
-    categoryPredictions: z.array(categoryPredictionSchema).min(2),
-    dishPredictions: z.array(dishPredictionSchema).min(3),
+    state: decisionStateSchema,
+    upperCategory: categoryIdSchema.nullable(),
+    upperCategoryConfidence: score,
+    candidates: z.array(dishCandidateSchema),
+    reasonCode: decisionReasonCodeSchema,
+    reasonTr: z.string(),
+    resolution: regionResolutionSchema,
   })
   .superRefine((r, ctx) => {
-    const seenCategories = new Set<string>();
-    r.categoryPredictions.forEach((p, i) => {
-      if (seenCategories.has(p.categoryId)) {
-        ctx.addIssue({
-          code: 'custom',
-          message: `Aynı bölgede categoryId tekrar edemez: "${p.categoryId}"`,
-          path: ['categoryPredictions', i, 'categoryId'],
-        });
-      }
-      seenCategories.add(p.categoryId);
-    });
-    const seenDishes = new Set<string>();
-    r.dishPredictions.forEach((p, i) => {
-      if (seenDishes.has(p.dishId)) {
-        ctx.addIssue({
-          code: 'custom',
-          message: `Aynı bölgede dishId tekrar edemez: "${p.dishId}"`,
-          path: ['dishPredictions', i, 'dishId'],
-        });
-      }
-      seenDishes.add(p.dishId);
-    });
+    if (r.state !== r.resolution.state) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `Bölge durumu ("${r.state}") ile çözüm durumu ("${r.resolution.state}") uyuşmuyor`,
+        path: ['resolution', 'state'],
+      });
+    }
   });
 
-const rawTrayObjectSchema = z
+const thresholdsSchema = z.object({
+  detectionMin: score,
+  categoryMin: score,
+  dishConfidentMin: score,
+  ambiguityMinTop1: score,
+  ambiguityMinTop2: score,
+  ambiguityMaxMargin: score,
+});
+
+export const backendTrayAnalysisResponseSchema = z
   .object({
-    schemaVersion: z.literal('1.0.0'),
+    schemaVersion: z.enum(['1.0.0', '2.0.0']),
     modelName: z.string().min(1),
     modelVersion: z.string().min(1),
     inferenceTimeMs: z.number().min(0),
-    imageDimensions: z.object({
-      width: z.number().int().positive(),
-      height: z.number().int().positive(),
-    }),
-    regions: z.array(regionSchema),
+    imageWidth: z.number().int().positive().optional(),
+    imageHeight: z.number().int().positive().optional(),
+    imageDimensions: z
+      .object({
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      })
+      .optional(),
+    discardedRegionCount: z.number().int().min(0).default(0),
+    thresholds: thresholdsSchema.optional(),
+    regions: z.array(backendRegionSchema),
+    trayAllergenSummary: z.array(resolvedAllergenWarningSchema),
   })
   .superRefine((r, ctx) => {
+    if (!r.imageDimensions && (r.imageWidth === undefined || r.imageHeight === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'imageWidth/imageHeight veya imageDimensions zorunludur',
+        path: ['imageDimensions'],
+      });
+    }
     const seen = new Set<string>();
     r.regions.forEach((region, i) => {
       if (seen.has(region.regionId)) {
@@ -127,22 +221,129 @@ const rawTrayObjectSchema = z
       }
       seen.add(region.regionId);
     });
-  });
+  })
+  .transform((r) => ({
+    schemaVersion: '2.0.0' as const,
+    modelName: r.modelName,
+    modelVersion: r.modelVersion,
+    inferenceTimeMs: r.inferenceTimeMs,
+    imageDimensions: r.imageDimensions ?? {
+      width: r.imageWidth ?? 1280,
+      height: r.imageHeight ?? 960,
+    },
+    discardedRegionCount: r.discardedRegionCount,
+    ...(r.thresholds ? { thresholds: r.thresholds } : {}),
+    regions: r.regions,
+    trayAllergenSummary: r.trayAllergenSummary,
+  }));
 
-/**
- * Ham model yanıtı şeması: önce alerjen alanı taraması, sonra sözleşme alanlarını (bilinmeyen
- * anahtarlar atılarak) doğrulayan nesne şeması.
- */
-export const rawTrayInferenceResponseSchema = allergenFreeGuard.pipe(rawTrayObjectSchema);
+/** Hem { id, nameTr } hem de v1.py'nin { dishId, dishNameTr } biçimini kabul eder. */
+const rawCatalogDishSchema = z
+  .object({
+    id: z.string().min(1).optional(),
+    dishId: z.string().min(1).optional(),
+    nameTr: z.string().min(1).optional(),
+    dishNameTr: z.string().min(1).optional(),
+    categoryId: categoryIdSchema,
+    shortDescriptionTr: z.string().nullable().optional().transform((v) => v ?? ''),
+    visuallySimilarDishIds: z.array(z.string()).default([]),
+    ingredients: z.array(resolvedDishIngredientSchema).default([]),
+    sources: z.array(recipeSourceSchema).default([]),
+    allergens: z.array(resolvedAllergenWarningSchema).default([]),
+    sourceDiscrepancySummaryTr: z.string().nullable().optional().transform((v) => v ?? undefined),
+  })
+  .superRefine((d, ctx) => {
+    if (!d.id && !d.dishId) {
+      ctx.addIssue({ code: 'custom', message: 'id veya dishId zorunludur', path: ['id'] });
+    }
+    if (!d.nameTr && !d.dishNameTr) {
+      ctx.addIssue({ code: 'custom', message: 'nameTr veya dishNameTr zorunludur', path: ['nameTr'] });
+    }
+  })
+  .transform(
+    (d): CatalogDishItem => ({
+      id: (d.id ?? d.dishId)!,
+      nameTr: (d.nameTr ?? d.dishNameTr)!,
+      categoryId: d.categoryId,
+      shortDescriptionTr: d.shortDescriptionTr,
+      visuallySimilarDishIds: d.visuallySimilarDishIds,
+      ingredients: d.ingredients as CatalogDishItem['ingredients'],
+      sources: d.sources as CatalogDishItem['sources'],
+      allergens: d.allergens as CatalogDishItem['allergens'],
+      ...(d.sourceDiscrepancySummaryTr ? { sourceDiscrepancySummaryTr: d.sourceDiscrepancySummaryTr } : {}),
+    }),
+  );
 
-const thresholdsSchema = z.object({
-  detectionMin: score,
-  categoryMin: score,
-  dishConfidentMin: score,
-  ambiguityMinTop1: score,
-  ambiguityMinTop2: score,
-  ambiguityMaxMargin: score,
+const tgkGroupItemSchema = z.object({
+  group: allergenGroupSchema,
+  ingredientNamesTr: z.array(z.string()),
+  basisNotesTr: z.array(z.string()),
+  dishCount: z.number().int().min(0),
 });
+
+function buildTgkFromGroups(
+  allergenGroups: z.infer<typeof allergenGroupSchema>[],
+  dishes: CatalogDishItem[],
+): CatalogTgkGroupItem[] {
+  return allergenGroups.map((group) => {
+    const matching = dishes.filter((d) => d.allergens.some((a) => a.allergen.id === group.id));
+    const ingNames = Array.from(
+      new Set(
+        matching.flatMap((d) =>
+          d.allergens.filter((a) => a.allergen.id === group.id).flatMap((a) => a.triggerIngredientsTr),
+        ),
+      ),
+    );
+    return {
+      group,
+      ingredientNamesTr: ingNames,
+      basisNotesTr: [],
+      dishCount: matching.length,
+    };
+  });
+}
+
+const catalogObjectSchema = z
+  .object({
+    categories: z
+      .array(
+        z.object({
+          id: categoryIdSchema,
+          nameTr: z.string().min(1),
+          eyebrowTr: z.string().min(1),
+          descriptionTr: z.string().optional(),
+          sortOrder: z.number().int().optional(),
+        }),
+      )
+      .default([]),
+    dishes: z.array(rawCatalogDishSchema),
+    tgkGroups: z.array(tgkGroupItemSchema).optional(),
+    allergenGroups: z.array(allergenGroupSchema).optional(),
+  })
+  .transform(
+    (obj): BackendCatalogResponse => ({
+      categories: obj.categories as BackendCatalogResponse['categories'],
+      dishes: obj.dishes,
+      tgkGroups:
+        obj.tgkGroups && obj.tgkGroups.length > 0
+          ? obj.tgkGroups
+          : obj.allergenGroups
+            ? buildTgkFromGroups(obj.allergenGroups, obj.dishes)
+            : [],
+    }),
+  );
+
+/** GET /v1/dishes: doğrudan dizi [...] veya v1.py'nin { dishes, categories, allergenGroups } nesnesi kabul edilir. */
+export const backendCatalogResponseSchema = z.union([
+  catalogObjectSchema,
+  z.array(rawCatalogDishSchema).transform(
+    (dishes): BackendCatalogResponse => ({
+      categories: [],
+      dishes,
+      tgkGroups: [],
+    }),
+  ),
+]);
 
 export const healthResponseSchema = z.object({
   status: z.string(),
@@ -157,7 +358,7 @@ export const modelInfoResponseSchema = z.object({
   modelVersion: z.string(),
   supportedCategories: z.array(categoryIdSchema),
   supportedDishIds: z.array(z.string()),
-  recommendedThresholds: thresholdsSchema,
+  recommendedThresholds: thresholdsSchema.optional(),
 });
 
 export const apiErrorResponseSchema = z.object({
@@ -167,13 +368,6 @@ export const apiErrorResponseSchema = z.object({
   }),
 });
 
-// Derleme zamanı sözleşme uyumu: şema çıktısı src/types ile atanabilir olmalı.
-type _RawOk = z.infer<typeof rawTrayInferenceResponseSchema> extends RawTrayInferenceResponse ? true : never;
-type _HealthOk = z.infer<typeof healthResponseSchema> extends HealthResponse ? true : never;
-type _InfoOk = z.infer<typeof modelInfoResponseSchema> extends ModelInfoResponse ? true : never;
-type _ErrOk = z.infer<typeof apiErrorResponseSchema> extends ApiErrorResponse ? true : never;
-export const SCHEMA_CONTRACT_CHECK: [_RawOk, _HealthOk, _InfoOk, _ErrOk] = [true, true, true, true];
-
 function describeIssues(error: z.ZodError): string {
   return error.issues
     .slice(0, 3)
@@ -181,13 +375,24 @@ function describeIssues(error: z.ZodError): string {
     .join('; ');
 }
 
-/** Ham JSON'u doğrular; başarısızsa InferenceError('SCHEMA_MISMATCH') fırlatır. */
-export function parseRawTrayInferenceResponse(json: unknown): RawTrayInferenceResponse {
-  const result = rawTrayInferenceResponseSchema.safeParse(json);
+export function parseBackendTrayAnalysisResponse(json: unknown): BackendTrayAnalysisResponse {
+  const result = backendTrayAnalysisResponseSchema.safeParse(json);
   if (!result.success) {
     throw new InferenceError(
       'SCHEMA_MISMATCH',
-      `Model yanıtı beklenen sözleşmeye uymuyor (${describeIssues(result.error)}).`,
+      `Sunucu yanıtı beklenen sözleşmeye uymuyor (${describeIssues(result.error)}).`,
+      { cause: result.error },
+    );
+  }
+  return result.data as BackendTrayAnalysisResponse;
+}
+
+export function parseBackendCatalogResponse(json: unknown): BackendCatalogResponse {
+  const result = backendCatalogResponseSchema.safeParse(json);
+  if (!result.success) {
+    throw new InferenceError(
+      'SCHEMA_MISMATCH',
+      `Katalog yanıtı beklenen sözleşmeye uymuyor (${describeIssues(result.error)}).`,
       { cause: result.error },
     );
   }
@@ -211,5 +416,7 @@ export function parseModelInfoResponse(json: unknown): ModelInfoResponse {
       cause: result.error,
     });
   }
-  return result.data;
+  return result.data as ModelInfoResponse;
 }
+
+export type _ApiErrCheck = z.infer<typeof apiErrorResponseSchema> extends ApiErrorResponse ? true : never;

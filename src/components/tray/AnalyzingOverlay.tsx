@@ -14,10 +14,9 @@ import { Check } from 'lucide-react-native';
 import { brand, ink, surfaces } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { iconStrokeWidth, radii, screenPaddingX, spacing } from '../../theme/tokens';
-import { ANALYSIS_STEPS, DEMO_TRAY_IMAGE_URI } from '../../services/pipeline/TrayAnalysisPipeline';
+import { ANALYSIS_STEPS } from '../../services/pipeline/TrayAnalysisPipeline';
 import type { AnalysisProgress } from '../../types/analysis';
 import { EditorialButton } from '../common/EditorialButton';
-import { DemoTrayArtwork } from './DemoTrayArtwork';
 
 interface AnalyzingOverlayProps {
   sourceImageUri?: string;
@@ -25,16 +24,13 @@ interface AnalyzingOverlayProps {
   onCancel: () => void;
 }
 
-const USER_STEPS = ANALYSIS_STEPS.map((s, index) => ({ ...s, index })).filter(
-  (s) => s.step === 'segment' || s.step === 'classify' || s.step === 'resolve',
-);
+const USER_STEPS = ANALYSIS_STEPS.map((s, index) => ({ ...s, index }));
 
 /** Analiz aşaması: fotoğraf ekranda kalır, tek ince tarama çizgisi + 3 adımlı ilerleme listesi. */
 export function AnalyzingOverlay({ sourceImageUri, progress, onCancel }: AnalyzingOverlayProps) {
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [reduceMotion, setReduceMotion] = useState(false);
   const scan = useRef(new Animated.Value(0)).current;
-  const isDemo = sourceImageUri === DEMO_TRAY_IMAGE_URI;
 
   useEffect(() => {
     void AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
@@ -68,9 +64,7 @@ export function AnalyzingOverlay({ sourceImageUri, progress, onCancel }: Analyzi
   return (
     <View style={styles.root}>
       <View style={styles.imageFrame} onLayout={onLayout}>
-        {isDemo ? (
-          box.w > 0 ? <DemoTrayArtwork width={box.w} height={box.h} /> : null
-        ) : sourceImageUri ? (
+        {sourceImageUri ? (
           <Image source={{ uri: sourceImageUri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
         ) : null}
         {!reduceMotion ? (
